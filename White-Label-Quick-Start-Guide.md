@@ -47,7 +47,7 @@ Configure the controls you’ll need displayed in the UI and hide everything els
 1. Use the conference id returned in step 1 to embed the conference into your application [9.1 Embedding in a web application](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.4nagvvrzzbg7) using the following options:
    1. skip_join=true
    1. events=true
-1. Initiate the phone call using [8.12 Dial Out](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.p6t5co7hcsfr) API.
+1. Initiate the phone call using [8.12 Dial Out](https://docs.google.com/document/d/e/2PACX-1vTQLLmvJpuTZqZVxxwvra4UPEjXURsaUyl0gf8ZCTEks0zzxaVYIczrVgIn-6CVF9Pe3Q_e0YX7B_EU/pub#h.4ey3lso90bh3:~:text=all%20the%20occurrences.-,8.12%20Dial%20Out,-Dial%20a%20phone) API.
 1. Use the SDK events in [9.5 SDK Events and Actions](https://docs.google.com/document/d/e/2PACX-1vTQLLmvJpuTZqZVxxwvra4UPEjXURsaUyl0gf8ZCTEks0zzxaVYIczrVgIn-6CVF9Pe3Q_e0YX7B_EU/pub#h.4ey3lso90bh3:~:text=fullscreen%20the%20player.-,9.4%20Embedding%20in%20an%20Android%20Application,-In%20order%20to) to dynamically update your UI if the phone call is ended by either the local or remote party.
 1. Use web hooks described in [11.0 Webhooks](https://docs.google.com/document/d/e/2PACX-1vTQLLmvJpuTZqZVxxwvra4UPEjXURsaUyl0gf8ZCTEks0zzxaVYIczrVgIn-6CVF9Pe3Q_e0YX7B_EU/pub#h.4ey3lso90bh3:~:text=wikipedia.org%22%20/%3E-,11.0%20Webhooks,-We%20can%20POST) to be notified on your server when the phone call is answered and when it ends.
 
