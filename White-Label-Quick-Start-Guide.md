@@ -11,9 +11,9 @@ _Note: This step is only required when you have your own white labeled domain fo
 Of course there are many more APIs and capabilities outlined in this document.  The above steps simply serve as a quick and easy way to get started.
 
 ## Video Meetings Quick Guide
-If you have your own white label domain go to the white label  [Quick Start Guide](https://github.com/iotum/community/wiki/White-Label-Quick-Start-Guide) steps [Creating a company & subscribing to a plan](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.dt8hnys6yn4v) and [Creating a meeting Host](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.4i981iwfcuye).  
+If you have your own white label domain go to the white label [Quick Start Guide](https://github.com/iotum/community/wiki/White-Label-Quick-Start-Guide) steps for creating a company & subscribing to a plan and creating a meeting Host.  
 
-If you are using the Iotum.com domain and embedding a Embedded Video Meeting  into your application, you can skip that step and just follow the steps in this section.
+If you are using the Iotum.com domain and embedding an Embedded Video Meeting into your application, you can skip that step and just follow the steps in this section.
 
 1. Create a conference now or you can use our scheduling API:
    1. [8.2 Create Reservationless Conference](https://docs.google.com/document/d/e/2PACX-1vTQLLmvJpuTZqZVxxwvra4UPEjXURsaUyl0gf8ZCTEks0zzxaVYIczrVgIn-6CVF9Pe3Q_e0YX7B_EU/pub#h.4ey3lso90bh3:~:text=of%20these%20responses.-,8.2%20Create%20Reservationless%20Conference,-ResellerAdmin/CompanyAdmin) will create a conference that can be used immediately in your application
@@ -48,6 +48,6 @@ Configure the controls you’ll need displayed in the UI and hide everything els
    1. skip_join=true
    1. events=true
 1. Initiate the phone call using [8.12 Dial Out](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.p6t5co7hcsfr) API.
-1. Use the SDK events in [9.5 SDK Events and Actions](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.zfkrcu97lqk1) to dynamically update your UI if the phone call is ended by either the local or remote party.
-1. Use web hooks described in [11.0 Webhooks](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.kr4cmeo1g839) to be notified on your server when the phone call is answered and when it ends.
+1. Use the SDK events in [9.5 SDK Events and Actions](https://docs.google.com/document/d/e/2PACX-1vTQLLmvJpuTZqZVxxwvra4UPEjXURsaUyl0gf8ZCTEks0zzxaVYIczrVgIn-6CVF9Pe3Q_e0YX7B_EU/pub#h.4ey3lso90bh3:~:text=fullscreen%20the%20player.-,9.4%20Embedding%20in%20an%20Android%20Application,-In%20order%20to) to dynamically update your UI if the phone call is ended by either the local or remote party.
+1. Use web hooks described in [11.0 Webhooks](https://docs.google.com/document/d/e/2PACX-1vTQLLmvJpuTZqZVxxwvra4UPEjXURsaUyl0gf8ZCTEks0zzxaVYIczrVgIn-6CVF9Pe3Q_e0YX7B_EU/pub#h.4ey3lso90bh3:~:text=wikipedia.org%22%20/%3E-,11.0%20Webhooks,-We%20can%20POST) to be notified on your server when the phone call is answered and when it ends.
 
