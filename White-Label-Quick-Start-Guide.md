@@ -1,7 +1,3 @@
-
-
-# White Label Quick Start Guide
-
 Provisioning customers and their users is pretty straightforward using the APIs outlined in this document.  As described in the diagram above our platform starts with the Reseller; typically you are the Reseller.  If you have white label sub Resellers they are also Resellers on our platform. Below the Reseller there are Companies, these are your customers, and below companies there are meeting Hosts, they are the end users of the platform.  You can follow the 3 simple steps below to quickly provision users on your new white label and direct them to their meetings dashboard.
 
 ## User Account Setup
