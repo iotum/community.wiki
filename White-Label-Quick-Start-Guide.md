@@ -16,21 +16,21 @@ If you have your own white label domain go to the white label  [Quick Start Guid
 If you are using the Iotum.com domain and embedding a Embedded Video Meeting  into your application, you can skip that step and just follow the steps in this section.
 
 1. Create a conference now or you can use our scheduling API:
- [8.2 Create Reservationless Conference](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.n6yzcuar9uh4) will create a conference that can be used immediately in your application
-[8.1 Schedule Conference](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.tul2amd3shx2) can be used to schedule the conference in the future.  This API will take care of sending email and calendar invitations and reminders.
-Optionally use secure_url or one_time_access_code options for greater security 
-Use the conference url returned in step 1 to either pop the meeting out into a new browser tab or embed the conference into your application.
-[9.1 Integrating the Meeting Room](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.4nagvvrzzbg7).  The meeting SDK can also be used to pop the meeting out into a new tab from your JavaScript application.
-Use the SDK events in [9.5 SDK Events and Actions](https://github.com/iotum/callbridge-js/blob/main/wiki/classes/Meeting.md) to dynamically update your UI based on meeting events.
-Use web hooks described in [11.0 Webhooks](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.kr4cmeo1g839) to be notified on your server when the meeting:
-Starts
-Ends
-Recording is ready
-Transcript is ready
-When the meeting is over you can retrieve all the meeting data using [8.4 Fetch Conference](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.6vp4kau3awqt) including recordings, transcriptions, files shared and screen shots taken.  You can embed these items directly into your application easily.
+   1. [8.2 Create Reservationless Conference](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.n6yzcuar9uh4) will create a conference that can be used immediately in your application
+   1. [8.1 Schedule Conference](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.tul2amd3shx2) can be used to schedule the conference in the future.  This API will take care of sending email and calendar invitations and reminders.
+   1. Optionally use secure_url or one_time_access_code options for greater security 
+1. Use the conference url returned in step 1 to either pop the meeting out into a new browser tab or embed the conference into your application.
+   1. [9.1 Integrating the Meeting Room](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.4nagvvrzzbg7).  The meeting SDK can also be used to pop the meeting out into a new tab from your JavaScript application.
+1. Use the SDK events in [9.5 SDK Events and Actions](https://github.com/iotum/callbridge-js/blob/main/wiki/classes/Meeting.md) to dynamically update your UI based on meeting events.
+1. Use web hooks described in [11.0 Webhooks](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.kr4cmeo1g839) to be notified on your server when the meeting:
+   1. Starts
+   1. Ends
+   1. Recording is ready
+   1. Transcript is ready
+1. When the meeting is over you can retrieve all the meeting data using [8.4 Fetch Conference](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.6vp4kau3awqt) including recordings, transcriptions, files shared and screen shots taken.  You can embed these items directly into your application easily.
 
 
-Web2Phone Developer Guide
+## Web2Phone Developer Guide
 If you have your own white label domain go to the white label  [Quick Start Guide](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.rbbez3wtq9ue) steps [Creating a company & subscribing to a plan](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.dt8hnys6yn4v) and [Creating a meeting Host](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.4i981iwfcuye).  
 
 If you are using the Iotum.com domain and embedding a web2phone solution into your website, you can skip that step and just follow the steps in this section.
@@ -41,13 +41,13 @@ In this use case of a patient in your web application that will initiate a phone
 
 Configure the controls you’ll need displayed in the UI and hide everything else.  See [9.8 Hiding and displaying controls](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.ywjffe2fmrxb).  We recommend only displaying the microphone/mute control and the end/hang up control.  Contact us to have your whitelabel and/or company controls configured.
 
-Create web to phone call
-Create a conference for the phone call [8.2 Create Reservationless Conference](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.n6yzcuar9uh4)
-Optionally use secure_url or one_time_access_code options for greater security 
-Use the conference id returned in step 1 to embed the conference into your application [9.1 Embedding in a web application](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.4nagvvrzzbg7) using the following options:
-skip_join=true
-events=true
-Initiate the phone call using [8.12 Dial Out](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.p6t5co7hcsfr) API.
-Use the SDK events in [9.5 SDK Events and Actions](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.zfkrcu97lqk1) to dynamically update your UI if the phone call is ended by either the local or remote party.
-Use web hooks described in [11.0 Webhooks](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.kr4cmeo1g839) to be notified on your server when the phone call is answered and when it ends.
+### Create web to phone call
+1. Create a conference for the phone call [8.2 Create Reservationless Conference](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.n6yzcuar9uh4)
+   1. Optionally use secure_url or one_time_access_code options for greater security 
+1. Use the conference id returned in step 1 to embed the conference into your application [9.1 Embedding in a web application](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.4nagvvrzzbg7) using the following options:
+   1. skip_join=true
+   1. events=true
+1. Initiate the phone call using [8.12 Dial Out](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.p6t5co7hcsfr) API.
+1. Use the SDK events in [9.5 SDK Events and Actions](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.zfkrcu97lqk1) to dynamically update your UI if the phone call is ended by either the local or remote party.
+1. Use web hooks described in [11.0 Webhooks](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.kr4cmeo1g839) to be notified on your server when the phone call is answered and when it ends.
 
