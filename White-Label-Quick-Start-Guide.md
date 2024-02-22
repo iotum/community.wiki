@@ -20,14 +20,14 @@ If you are using the Iotum.com domain and embedding an Embedded Video Meeting in
    1. [8.1 Schedule Conference](https://docs.google.com/document/d/e/2PACX-1vTQLLmvJpuTZqZVxxwvra4UPEjXURsaUyl0gf8ZCTEks0zzxaVYIczrVgIn-6CVF9Pe3Q_e0YX7B_EU/pub#h.4ey3lso90bh3:~:text=in%20the%20series.-,8.1%20Schedule%20Conference,-ResellerAdmin/CompanyAdmin) can be used to schedule the conference in the future.  This API will take care of sending email and calendar invitations and reminders.
    1. Optionally use secure_url or one_time_access_code options for greater security 
 1. Use the conference url returned in step 1 to either pop the meeting out into a new browser tab or embed the conference into your application.
-   1. [9.1 Integrating the Meeting Room](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.4nagvvrzzbg7).  The meeting SDK can also be used to pop the meeting out into a new tab from your JavaScript application.
+   1. [Callbridge.js WidgetOptions](https://github.com/iotum/callbridge-js/blob/main/wiki/README.md#meetingoptions).  The meeting SDK can also be used to pop the meeting out into a new tab from your JavaScript application.
 1. Use the SDK events in [9.5 SDK Events and Actions](https://github.com/iotum/callbridge-js/blob/main/wiki/classes/Meeting.md) to dynamically update your UI based on meeting events.
-1. Use web hooks described in [11.0 Webhooks](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.kr4cmeo1g839) to be notified on your server when the meeting:
+1. Use web hooks described in the [JavaScript SDK wiki](https://github.com/iotum/callbridge-js/tree/main/wiki) to be notified on your server when the meeting:
    1. Starts
    1. Ends
    1. Recording is ready
    1. Transcript is ready
-1. When the meeting is over you can retrieve all the meeting data using [8.4 Fetch Conference](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.6vp4kau3awqt) including recordings, transcriptions, files shared and screen shots taken.  You can embed these items directly into your application easily.
+1. When the meeting is over you can retrieve all the meeting data using [8.4 Fetch Conference](https://docs.google.com/document/d/e/2PACX-1vTQLLmvJpuTZqZVxxwvra4UPEjXURsaUyl0gf8ZCTEks0zzxaVYIczrVgIn-6CVF9Pe3Q_e0YX7B_EU/pub#h.4ey3lso90bh3:~:text=for%20field%20details.-,8.4%20Fetch%20Conference,-ResellerAdmin/CompanyAdmin) including recordings, transcriptions, files shared and screen shots taken.  You can embed these items directly into your application easily.
 
 
 ## Web2Phone Developer Guide
