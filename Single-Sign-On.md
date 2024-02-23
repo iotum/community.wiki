@@ -112,6 +112,8 @@ Optional parameters:
 
 We intend to support several different scenarios that implement this flow, these are explained in detail below.
 
+***
+
 **Scenario A: User has no session active in the partner app, and visits Iotum Meetings**
 
 <img width="943" alt="image" src="https://github.com/iotum/community/assets/84786667/a97bfaca-7fce-4c74-8a58-28aa6ce75bb2">
