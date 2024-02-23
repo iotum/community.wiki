@@ -12,14 +12,14 @@ Required parameters:
 
 
 * **host_id**: The account number of the user, retrieved from host endpoints (section 6.0)
-* **login_token_public_key: **A host-specific authorization token, retrieved from host endpoints (section 6.0)
-* **redirect_url: **What page the user should land on after logging in. This could be the dashboard or a specific meeting room. Can be a relative URL.
+* **login_token_public_key:** A host-specific authorization token, retrieved from host endpoints (section 6.0)
+* **redirect_url:** What page the user should land on after logging in. This could be the dashboard or a specific meeting room. Can be a relative URL.
 
 Optional parameters:
 
 
 
-* **after_call_url: **If provided, the user will redirect to the provided URL after exiting a call. If it's not within our domain, you must provide a full URL with scheme (http:// or https://)
+* **after_call_url:** If provided, the user will redirect to the provided URL after exiting a call. If it's not within our domain, you must provide a full URL with scheme (http:// or https://)
 
 **Post Example:**
 
@@ -48,8 +48,7 @@ Request body (application/json):
 
 ## 10.2 SSO via SDK
 
-See SSO usage with the JS SDK on our Github wiki for Meeting Widgets, Dashboard Widgets like TeamChat, Contacts, Drive or our LIveStreaming widget:
-
+See SSO usage with the JS SDK on our Github wiki for Meeting Widgets, Dashboard Widgets like TeamChat, Contacts, Drive or our LiveStreaming widget:
 
     [https://github.com/iotum/callbridge-js/blob/main/wiki/README.md#widgetoptions](https://github.com/iotum/callbridge-js/blob/main/wiki/README.md#widgetoptions)
 
@@ -60,14 +59,14 @@ Required parameters:
 
 
 * **host_id**: The account number of the user, retrieved from host endpoints (section 6.0)
-* **login_token_public_key: **A host-specific authorization token, retrieved from host endpoints (section 6.0)
-* **redirect_url: **What page the user should land on after logging in. This could be the dashboard or a specific meeting room. Can be a relative URL.
+* **login_token_public_key:** A host-specific authorization token, retrieved from host endpoints (section 6.0)
+* **redirect_url:** What page the user should land on after logging in. This could be the dashboard or a specific meeting room. Can be a relative URL.
 
 Optional parameters:
 
 
 
-* **after_call_url: **If provided, the user will redirect to the provided URL after exiting a call. If it's not within our domain, you must provide a full URL with scheme (http:// or https://)
+* **after_call_url:** If provided, the user will redirect to the provided URL after exiting a call. If it's not within our domain, you must provide a full URL with scheme (http:// or https://)
 
 **[Direct iframe insertion is now deprecated]**
 
