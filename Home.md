@@ -1,6 +1,6 @@
-# Welcome to iotum's Communication Cloud Partner Handbook
+## Welcome to iotum's Communication Cloud Partner Handbook
 
-## Menu
+**Menu**
 - [Introduction](https://github.com/iotum/community/wiki/Introduction)
 - [White Label Quick Start Guide](https://github.com/iotum/community/wiki/White-Label-Quick-Start-Guide) 
 - Whitelabel Mobile and Desktop Application Guide ([https://docs.google.com/document/d/e/2PACX-1vSz13i8qLxkKNofulMhwCTL\_qTzJZmCEEVLNa5045Za0hjmACi7B38T6WJeDj0KsCrYDnYwkU5fO55e/pub](https://docs.google.com/document/d/e/2PACX-1vSz13i8qLxkKNofulMhwCTL%5C_qTzJZmCEEVLNa5045Za0hjmACi7B38T6WJeDj0KsCrYDnYwkU5fO55e/pub)) 
