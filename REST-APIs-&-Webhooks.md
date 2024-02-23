@@ -571,8 +571,8 @@ Response body (application/json):
 
 
 
-* **id: **integer value uniquely identifying this subscription, globally.
-* **host_limit: **integer indicating the assigned host limit (used for per-host priced subscriptions only)
+* **id:** integer value uniquely identifying this subscription, globally.
+* **host_limit:** integer indicating the assigned host limit (used for per-host priced subscriptions only)
 * **product**
     * **slug:** an alphabetic unique identifier for the product
     * **name**: a human-readable name of the product
