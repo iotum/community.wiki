@@ -2940,16 +2940,23 @@ Available fields are:
 > **BYDAY**: For weekly this is MO, TU, WE, TH, FR, SA, SU, multiple days are supported. For Monthly this is the same set of days but prefixed by the week, so 2WE is the 2nd Wednesday.
 > **BYMONTHDAY**: Only applicable to monthly and specifies the day of the month, note negative numbers can be used to indicate the reference is from the end of the month rather than the start.
 
+| **Description**                | **Example Rule**          |
+|--------------------------------|---------------------------|
+| **Daily every other day:**     | FREQ=DAILY;INTERVAL=2     |
+| **Daily until specific date:** | FREQ=DAILY;UNTIL=20211231 |
+| **Weekly on Monday and Wednesday:** | FREQ=WEEKLY;COUNT=10;BYDAY=MO,WE |
+|                                |                           |
+|                                |                           |
+|                                |                           |
 
 Example rules are:
 
-> **Daily every other day:** FREQ=DAILY;INTERVAL=2
-> **Daily until specific date:** FREQ=DAILY;UNTIL=20211231
-> **Weekly on Monday and Wednesday:** FREQ=WEEKLY;COUNT=10;BYDAY=MO,WE
-> **Monthly, second Wednesday of the month, every other month:** FREQ=MONTHLY;COUNT=10;INTERVAL=2;BYDAY=2WE
-> **Monthly, last Friday of the month,every month:** FREQ=MONTHLY;COUNT=10;INTERVAL=1;BYDAY=-1FR
-> **Monthly, 10th day of the month:** FREQ=MONTHLY;COUNT=10;INTERVAL=1;BYMONTHDAY=10
-> **Monthly on the third-to-the-last day of the month, forever:** FREQ=MONTHLY;BYMONTHDAY=-3
+
+
+**Monthly, second Wednesday of the month, every other month:** FREQ=MONTHLY;COUNT=10;INTERVAL=2;BYDAY=2WE
+**Monthly, last Friday of the month,every month:** FREQ=MONTHLY;COUNT=10;INTERVAL=1;BYDAY=-1FR
+**Monthly, 10th day of the month:** FREQ=MONTHLY;COUNT=10;INTERVAL=1;BYMONTHDAY=10
+**Monthly on the third-to-the-last day of the month, forever:** FREQ=MONTHLY;BYMONTHDAY=-3
 
 **Request and Response**
 
