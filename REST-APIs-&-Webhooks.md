@@ -7,7 +7,7 @@ HTTPS POST, mime-type application/json, with the request body being a JSON-seria
 
 All requests except Authenticate must include, besides the parameters listed under Request at each individual method, an **auth_token** parameter, as received in the response to the Authenticate method. Unless otherwise indicated, all request Input parameters are required.
 
-The FQDN for API requests will be that of a company, typically the initial admin company created for the reseller during onboarding. E.g. the entire URL for an authenticate request would be https://reseller-admin.reseller.tld/enterprise_api/authenticate.
+The FQDN for API requests will be that of a company, typically the initial admin company created for the reseller during onboarding. E.g. the entire URL for an authenticate request would be `https://reseller-admin.reseller.tld/enterprise_api/authenticate`.
 
 
 ## 1.2 Response method/format
@@ -266,10 +266,10 @@ Response body (application/json):
 
 
 * **subdomain**: Every company has a subdomain that is used in their meeting urls, i.e iotum.callbridge.com.  The subdomain must be unique within the scope of each reseller domain.
-* **name**: The name of the company as it should be displayed for billing purposes
-* **host_count**: Current number of hosts
-* **hosts**: Array of host_id (q.v. in the Hosts section below), hosts in this company
-* **openid_provider:**If this company is an openid-connect authentication provider, we will send users through your auth instead of our own. **_Do not use any other value but false without contacting us._**
+* **name:** The name of the company as it should be displayed for billing purposes
+* **host_count:** Current number of hosts
+* **hosts:** Array of host_id (q.v. in the Hosts section below), hosts in this company
+* **openid_provider:** If this company is an openid-connect authentication provider, we will send users through your auth instead of our own. ⚠️ **_Do not use any other value but false without contacting us._**
 
 
 # 5.0 Subscriptions
