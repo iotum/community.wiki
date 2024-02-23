@@ -356,7 +356,7 @@ Response body (application/json): "OK"
     * If specified and set to the subscription ID of one of the company’s current plans, that plan will be canceled and used in to prorate the initial amount of the new plan (plan switching)
     * If set to null, the current plan(s) of the company will not be canceled and instead the company will be subscribed to the provided plan in addition to their existing plan(s).
     * When omitted (no key/value not present in the request body), the default behavior of switching the company’s current plan with the new plan will be applied.
-* **host_limit: **A positive integer value that the new subscription’s host limit should be set to. When subscribing to a product that is using the per-host pricing method, the host_limit value provided will be multiplied by the per-host price of the product to determine and set the total amount of the monthly subscription charges.
+* **host_limit:** A positive integer value that the new subscription’s host limit should be set to. When subscribing to a product that is using the per-host pricing method, the host_limit value provided will be multiplied by the per-host price of the product to determine and set the total amount of the monthly subscription charges.
 
 **Response**: "OK"
 
@@ -416,11 +416,11 @@ Response body (application/json): "OK"
 
 
 
-* **company_id**: The id of the company you wish to add this Subscription to.
-* **slug**: alphabetic unique identifier for the product. This is used to identify the associated subscription to be updated.
-* **host_limit: **A positive integer value that the new subscription’s host limit should be set to. When subscribing to a product that is using the per-host pricing method, the host_limit value provided will be multiplied by the per-host price of the product to determine and set the total amount of the monthly subscription charges.
+* **company_id:** The id of the company you wish to add this Subscription to.
+* **slug:** alphabetic unique identifier for the product. This is used to identify the associated subscription to be updated.
+* **host_limit:** A positive integer value that the new subscription’s host limit should be set to. When subscribing to a product that is using the per-host pricing method, the host_limit value provided will be multiplied by the per-host price of the product to determine and set the total amount of the monthly subscription charges.
 
-**Response**: "OK"
+**Response:** "OK"
 
 
 ## 5.3 Suspend Subscription
@@ -450,10 +450,10 @@ Response body (application/json): "OK"
 
 
 
-* **company_id**: The id of the company you wish to suspend this Subscription for.
-* **slug**: alphabetic unique identifier for the product to suspend (see fetch_products above)
+* **company_id:** The id of the company you wish to suspend this Subscription for.
+* **slug:** alphabetic unique identifier for the product to suspend (see fetch_products above)
 
-**Response**: "OK"
+**Response:** "OK"
 
 
 ## 5.4 Reactivate Subscription
@@ -481,10 +481,10 @@ Response body (application/json): "OK"
 
 
 
-* **company_id**: The id of the company you wish to reactivate this Subscription for.
-* **slug**: alphabetic unique identifier for the product to reactivate (see fetch_products above)
+* **company_id:** The id of the company you wish to reactivate this Subscription for.
+* **slug:** alphabetic unique identifier for the product to reactivate (see fetch_products above)
 
-**Response**: "OK"
+**Response:** "OK"
 
 
 ## 5.5 Cancel Subscription
@@ -574,7 +574,7 @@ Response body (application/json):
 * **id: **integer value uniquely identifying this subscription, globally.
 * **host_limit: **integer indicating the assigned host limit (used for per-host priced subscriptions only)
 * **product**
-    * **slug: **an alphabetic unique identifier for the product
+    * **slug:** an alphabetic unique identifier for the product
     * **name**: a human-readable name of the product
     * **plan**: boolean, whether the product is a plan [true] or an add-on [false]
 * **status**: 'Active' or 'Suspended' (previously-canceled subscriptions not included)
@@ -676,29 +676,29 @@ Response body (application/json):
 * **no_welcome_email**: whether to **_not_** send the host a welcome email (optional, boolean, should probably be used with the above, and/or see password_creation_link in the Response)
 * **role**: one of RESELLER_ADMIN, COMPANY_ADMIN, HOST - Only Reseller Admins can grant the Reseller Admin role; Reseller and Company Admins can grant the Company Admin or Host roles. Defaults to HOST if omitted.
 * **openid_sub**: Optional. the OpenID subject identifier used for OAuth logins using your system rather than our login infrastructure. **_Do not use this feature without contacting us._**
-* **moderator_pin: **Optional. Providing this parameter will request a custom moderator pin for this account. If the number is already taken, the request will fail. If omitted, a number will be generated automatically.
-* **access_code: **Optional. Providing this parameter will request a custom access code for this account. If the number is already taken, the request will fail. If omitted, a number will be generated automatically.
-* **native_streaming: **Optional. Providing this parameter will enable live streaming for the host account on account creation. This bypasses the need to enable it through the account settings.
+* **moderator_pin:** Optional. Providing this parameter will request a custom moderator pin for this account. If the number is already taken, the request will fail. If omitted, a number will be generated automatically.
+* **access_code:** Optional. Providing this parameter will request a custom access code for this account. If the number is already taken, the request will fail. If omitted, a number will be generated automatically.
+* **native_streaming:** Optional. Providing this parameter will enable live streaming for the host account on account creation. This bypasses the need to enable it through the account settings.
 * **auto_record**: Optional. Indicates whether the conference should be recorded automatically and the format, allowable values are: none, audio, video. If omitted will default to none. Both record and stream must be the same value if recording and streaming together.
 * **auto_stream**: Optional. Indicates whether the conference should be streamed automatically and the format, allowable values are: none, audio, video. If omitted will default to none. Both record and stream must be the same value if recording and streaming together.
 * **host_initiated_recording:** Optional. Providing this parameter will change the trigger for automatically starting recording or streaming to also include the host joining the call.
 * **waiting_room**: Optional. true or false, when set to true any participants joining the host’s conference will need to be let in by the organizer
 * **stream_preview**: Optional. Allows recording a preview clip of provided duration every provided duration when recording or streaming. Also provides a preview image when requested. Preview clips and images are deleted after 24h.
-* **subscription_ids: **Optional. The list of subscription ids that define which products the host is subscribed to.
+* **subscription_ids:** Optional. The list of subscription ids that define which products the host is subscribed to.
     * Providing this property will set the host's subscriptions to the exact list provided. This means you can unsubscribe hosts from their subscriptions by omitting specific ids or by providing an empty array.
     * If this property is omitted, the host's existing subscriptions will be left intact.
     * IMPORTANT:  The host limit for each subscription will automatically be incremented if required, so that the host limit remains greater than or equal to the number of hosts assigned to each subscription. Except in the case where hosts limit changes have been locked for the company, in which case an exception is raised.
     * NOTE:
         * Instead of passing subscription_ids, you can alternatively pass the following two optional arguments:
-            * **plan_slug **the slug of the plan to assign the host to.
-            * **add_on_slugs: **an array of product slugs of add-ons to assign the host to.
-* **disable_emails: **Optional. Specifies which emails are enabled or disabled for the host, options are conference_invitations, conference_reminders, conference_summaries, transcription_summaries and these are set to true to disable and false to enable.
+            * **plan_slug:** the slug of the plan to assign the host to.
+            * **add_on_slugs:** an array of product slugs of add-ons to assign the host to.
+* **disable_emails:** Optional. Specifies which emails are enabled or disabled for the host, options are conference_invitations, conference_reminders, conference_summaries, transcription_summaries and these are set to true to disable and false to enable.
 
 **Response:**
 
 
 
-* **host_id: **The unique id of the host.  This should be stored for all future APIs call on that host.
+* **host_id:** The unique id of the host.  This should be stored for all future APIs call on that host.
 * **company_id**: The id of the company the host belongs to.
 * **name**: The name of Host that will be displayed when joining meetings.
 * **email**: The email address of the Host.  This will be used for invitations and reminders as well as authentication.
@@ -708,7 +708,7 @@ Response body (application/json):
 * **access_code**: to be used by non-moderator conference participants (access_code is an object; .number is the actual access code; other properties can be safely ignored but are included here for the benefit of strict deserializers)
 * **moderator_pin**: to be used by moderator (moderator_pin is an object; .number is the actual moderator_pin; other properties can be safely ignored but are included here for the benefit of strict deserializers)
 * **password_creation_link**: can be sent by resellers themselves to new hosts to allow setting password (most useful in conjunction with no_welcome_email: true in the request)
-* **login_token_public_key: **this is what you will need to submit to us to use our SSO feature. See section 8.0 for details.
+* **login_token_public_key:** this is what you will need to submit to us to use our SSO feature. See section 8.0 for details.
 * **plan_slug**: slug (unique identifier, see subscription/fetch_products above) for the plan the host is subscribed to
 * **add_on_slugs**: slug[s] for the add-on[s], if any, the host is subscribed to 
 * **subscription_ids**: An array of integers identifying the plan/add-on subscriptions that the host is currently assigned to.
@@ -787,7 +787,7 @@ Response body (application/json):
 
 
 
-* **host_id: **The unique id of the host.  This should be stored for all future APIs call on that host.
+* **host_id:** The unique id of the host.  This should be stored for all future APIs call on that host.
 * **company_id**: The id of the company the host belongs to.
 * **name**: The name of Host that will be displayed when joining meetings.
 * **email**: The email address of the Host.  This will be used for invitations and reminders as well as authentication.
@@ -797,7 +797,7 @@ Response body (application/json):
 * **access_code**: to be used by non-moderator conference participants (access_code is an object; .number is the actual access code; other properties can be safely ignored but are included here for the benefit of strict deserializers)
 * **moderator_pin**: to be used by moderator (moderator_pin is an object; .number is the actual moderator_pin; other properties can be safely ignored but are included here for the benefit of strict deserializers)
 * **password_creation_link**: can be sent by resellers themselves to new hosts to allow setting password (most useful in conjunction with no_welcome_email: true in the request)
-* **login_token_public_key: **this is what you will need to submit to us to use our SSO feature. See section 8.0 for details.
+* **login_token_public_key:** this is what you will need to submit to us to use our SSO feature. See section 8.0 for details.
 * **plan_slug**: slug (unique identifier, see subscription/fetch_products above) for the plan the host is subscribed to
 * **add_on_slugs**: slug[s] for the add-on[s], if any, the host is subscribed to 
 * **subscription_ids**: An array of integers identifying the plan/add-on subscriptions that the host is currently assigned to.
@@ -892,8 +892,8 @@ Response body (application/json):
 * **name**: The name of Host that will be displayed when joining meetings. 
 * **email**: The email address of the Host.  This will be used for invitations and reminders as well as authentication.
 * **role**: one of RESELLER_ADMIN, COMPANY_ADMIN, HOST - Only Reseller Admins can grant the Reseller Admin role; Reseller and Company Admins can grant the Company Admin or Host roles.
-* **moderator_pin: **optional. Providing this parameter will request a custom moderator pin for this account. If the number is already taken, the request will fail. If omitted, a number will be generated automatically.
-* **access_code: **optional. Providing this parameter will request a custom access code for this account. If the number is already taken, the request will fail. If omitted, a number will be generated automatically.
+* **moderator_pin:** optional. Providing this parameter will request a custom moderator pin for this account. If the number is already taken, the request will fail. If omitted, a number will be generated automatically.
+* **access_code:** optional. Providing this parameter will request a custom access code for this account. If the number is already taken, the request will fail. If omitted, a number will be generated automatically.
 * **auto_record**: Optional. Indicates whether the conference should be recorded automatically and the format, allowable values are: none, audio, video. If omitted will default to none. Both record and stream must be the same value if recording and streaming together.
 * **auto_stream**: Optional. Indicates whether the conference should be streamed automatically and the format, allowable values are: none, audio, video. If omitted will default to none. Both record and stream must be the same value if recording and streaming together.
 * **host_initiated_recording:** Optional. Providing this parameter will change the trigger for automatically starting recording or streaming to also include the host joining the call.
@@ -901,15 +901,15 @@ Response body (application/json):
 * **stream_preview**: Optional. Allows recording a preview clip of provided duration every provided duration when recording or streaming. Also provides a preview image when requested. Preview clips and images are deleted after 24h.
 * **image_url**: optional. Providing this parameter with a valid image URL with open CORS policy will set the host’s profile picture to the image provided. Accepted formats are gif, png, jpg and jpeg.
 * **openid_sub**: Optional. the OpenID subject identifier used for OAuth logins using your system rather than our login infrastructure. **_Do not use this feature without contacting us._**
-* **subscription_ids: **Optional. The list of subscription ids that define which products the host is subscribed to.
+* **subscription_ids:** Optional. The list of subscription ids that define which products the host is subscribed to.
     * Providing this property will set the host's subscriptions to the exact list provided. This means you can unsubscribe hosts from their subscriptions by omitting certain ids or by providing an empty array.
     * If this property is omitted, the host's existing subscriptions will be left intact.
     * IMPORTANT:  The host limit for each subscription will automatically be incremented if required, so that the host limit remains greater than or equal to the number of hosts assigned to each subscription. Except in the case where hosts limit changes have been locked for the company, in which case an exception is raised.
     * NOTE:
         * Instead of passing subscription_ids, you can alternatively pass the following two optional arguments:
-            * **plan_slug **the slug of the plan to assign the host to.
-            * **add_on_slugs: **an array of product slugs of add-ons to assign the host to.
-* **disable_emails: **Optional. Specifies which emails are enabled or disabled for the host, options are conference_invitations, conference_reminders, conference_summaries, transcription_summaries and these are set to true to disable and false to enable.
+            * **plan_slug:** the slug of the plan to assign the host to.
+            * **add_on_slugs:** an array of product slugs of add-ons to assign the host to.
+* **disable_emails:** Optional. Specifies which emails are enabled or disabled for the host, options are conference_invitations, conference_reminders, conference_summaries, transcription_summaries and these are set to true to disable and false to enable.
 
 **Response:**
 
@@ -923,7 +923,7 @@ Response body (application/json):
 * **access_code**: to be used by non-moderator conference participants (access_code is an object; .number is the actual access code; other properties can be safely ignored but are included here for the benefit of strict deserializers)
 * **moderator_pin**: to be used by moderator (moderator_pin is an object; .number is the actual moderator_pin; other properties can be safely ignored but are included here for the benefit of strict deserializers)
 * **password_creation_link**: can be sent by resellers themselves to new hosts to allow setting password (most useful in conjunction with no_welcome_email: true in the request)
-* **login_token_public_key: **this is what you will need to submit to us to use our SSO feature. See section 8.0 for details.
+* **login_token_public_key:** this is what you will need to submit to us to use our SSO feature. See section 8.0 for details.
 * **plan_slug**: slug (unique identifier, see subscription/fetch_products above) for the plan the host is subscribed to
 * **add_on_slugs**: slug[s] for the add-on[s], if any, the host is subscribed to 
 * **subscription_ids**: An array of integers identifying the plan/add-on subscriptions that the host is currently assigned to.
@@ -1153,7 +1153,7 @@ Response body (application/json):
 
 
 
-* **Id: **Unique CDR ID
+* **Id:** Unique CDR ID
 * **conference_id**: Unique conference ID
 * **host_id**: Unique host ID
 * **host_name**: Host name
@@ -1163,8 +1163,8 @@ Response body (application/json):
 * **participant_id**: Unique participant ID
 * **participant_name**: Participant name
 * **participant_email**: Participant email
-* **from: **Number participant originates from
-* **to: **Number participant connected to
+* **from:** Number participant originates from
+* **to:** Number participant connected to
 * **minutes**: Total minutes for the  participant
 
 Note: Only the first 100 records will be returned in the response.
@@ -1208,8 +1208,8 @@ Response body (application/json):
 
 
 * **conference_id**: Unique conference ID
-* **subject: **Call’s subject
-* **agenda: **Call’s agenda
+* **subject:** Call’s subject
+* **agenda:** Call’s agenda
 * **start_time**: Call’s start date/time. If time_zone was specified in the request will be in the requested time_zone, if omitted will be in UTC. Values are those (e.g. US/Central, Europe/London, Asia/Tokyo, etc.) in the IANA Time Zone database (https://www.iana.org/time-zones)
 
 
@@ -1350,7 +1350,7 @@ A list of contacts is supplied:
 
 * **name**: The name of the Contact
 * **email**: The email address of the Contact.
-* **business_phone: **optional, business phone number
+* **business_phone:** optional, business phone number
 * **mobile_phone:** optional, mobile phone number
 * **home_phone:** optional, home phone number
 * **other_phone:** optional, other phone number
@@ -1362,10 +1362,10 @@ A list of contacts is returned containing:
 
 
 
-* **contact_id: **Unique id of the Contact.
+* **contact_id:** Unique id of the Contact.
 * **name**: Name of the Contact.
 * **email**: Email address of the contact
-* **business_phone: **Business phone number
+* **business_phone:** Business phone number
 * **mobile_phone:** Mobile phone number
 * **home_phone:** Home phone number
 * **other_phone:** Other phone number
@@ -1418,10 +1418,10 @@ Response body (application/json):
 
 
 
-* **contact_id: **Unique id of the contact.
+* **contact_id:** Unique id of the contact.
 * **name**: Name of the contact.
 * **email**: Email address of the contact.
-* **business_phone: **Business phone number
+* **business_phone:** Business phone number
 * **mobile_phone:** Mobile phone number
 * **home_phone:** Home phone number
 * **other_phone:** Other phone number
@@ -1487,10 +1487,10 @@ Returns an array of contacts:
 
 
 
-* **contact_id: **Unique id of the contact
+* **contact_id:** Unique id of the contact
 * **name**: Name of the contact
 * **email**: Email address of the contact
-* **business_phone: **Business phone number
+* **business_phone:** Business phone number
 * **mobile_phone:** Mobile phone number
 * **home_phone:** Home phone number
 * **other_phone:** Other phone number
@@ -1554,7 +1554,7 @@ Response body (application/json):
 * **contact_id**: unique id of the contact
 * **name**: Contact Name
 * **email**: Contact Email
-* **business_phone: **Business phone number
+* **business_phone:** Business phone number
 * **mobile_phone:** Mobile phone number
 * **home_phone:** Home phone number
 * **other_phone:** Other phone number
