@@ -3348,16 +3348,14 @@ Webhook events are sent as an HTTP post to the endpoint URL you specify. The req
 * **event:** string, the type of event, _conference_start, conference_end_, etc. See values in the individual sections below
 * **payload: **string, _escaped and serialized JSON_ representing details of about the event, which depend on the type, see below.
 
-    ```
-POST
-Request body (application/json):
-{
-  "event": "conference_end",
-  "payload": "{\"conference_id\":1258835,\"host_id\":61803}",
-  "timestamp": "2022-08-24T20:56:55.000Z"
-}
-```
 
+`POST`
+`Request body (application/json):`
+`{`
+  `"event": "conference_end",`
+  `"payload": "{\"conference_id\":1258835,\"host_id\":61803}",`
+  `"timestamp": "2022-08-24T20:56:55.000Z"`
+`}`
 
 
 
