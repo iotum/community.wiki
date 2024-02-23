@@ -18,33 +18,33 @@ If you are using the Iotum.com domain and embedding an Embedded Video Meeting in
 1. Create a conference now or you can use our scheduling API:
    1. [8.2 Create Reservationless Conference](https://docs.google.com/document/d/e/2PACX-1vTQLLmvJpuTZqZVxxwvra4UPEjXURsaUyl0gf8ZCTEks0zzxaVYIczrVgIn-6CVF9Pe3Q_e0YX7B_EU/pub#h.4ey3lso90bh3:~:text=of%20these%20responses.-,8.2%20Create%20Reservationless%20Conference,-ResellerAdmin/CompanyAdmin) will create a conference that can be used immediately in your application
    1. [8.1 Schedule Conference](https://docs.google.com/document/d/e/2PACX-1vTQLLmvJpuTZqZVxxwvra4UPEjXURsaUyl0gf8ZCTEks0zzxaVYIczrVgIn-6CVF9Pe3Q_e0YX7B_EU/pub#h.4ey3lso90bh3:~:text=in%20the%20series.-,8.1%20Schedule%20Conference,-ResellerAdmin/CompanyAdmin) can be used to schedule the conference in the future.  This API will take care of sending email and calendar invitations and reminders.
-   1. Optionally use secure_url or one_time_access_code options for greater security 
-1. Use the conference url returned in step 1 to either pop the meeting out into a new browser tab or embed the conference into your application.
+   2. Optionally use secure_url or one_time_access_code options for greater security 
+2. Use the conference url returned in step 1 to either pop the meeting out into a new browser tab or embed the conference into your application.
    1. [Callbridge.js WidgetOptions](https://github.com/iotum/callbridge-js/blob/main/wiki/README.md#meetingoptions).  The meeting SDK can also be used to pop the meeting out into a new tab from your JavaScript application.
-1. Use the SDK events in [9.5 SDK Events and Actions](https://github.com/iotum/callbridge-js/blob/main/wiki/classes/Meeting.md) to dynamically update your UI based on meeting events.
-1. Use web hooks described in the [JavaScript SDK wiki](https://github.com/iotum/callbridge-js/tree/main/wiki) to be notified on your server when the meeting:
+3. Use the SDK events in [9.5 SDK Events and Actions (deprecated)](https://github.com/iotum/callbridge-js/blob/main/wiki/classes/Meeting.md) to dynamically update your UI based on meeting events.
+4. Use web hooks described in the [JavaScript SDK wiki](https://github.com/iotum/callbridge-js/tree/main/wiki) to be notified on your server when the meeting:
    1. Starts
-   1. Ends
-   1. Recording is ready
-   1. Transcript is ready
-1. When the meeting is over you can retrieve all the meeting data using [8.4 Fetch Conference](https://docs.google.com/document/d/e/2PACX-1vTQLLmvJpuTZqZVxxwvra4UPEjXURsaUyl0gf8ZCTEks0zzxaVYIczrVgIn-6CVF9Pe3Q_e0YX7B_EU/pub#h.4ey3lso90bh3:~:text=for%20field%20details.-,8.4%20Fetch%20Conference,-ResellerAdmin/CompanyAdmin) including recordings, transcriptions, files shared and screen shots taken.  You can embed these items directly into your application easily.
+   2. Ends
+   3. Recording is ready
+   4. Transcript is ready
+5. When the meeting is over you can retrieve all the meeting data using [8.4 Fetch Conference](https://docs.google.com/document/d/e/2PACX-1vTQLLmvJpuTZqZVxxwvra4UPEjXURsaUyl0gf8ZCTEks0zzxaVYIczrVgIn-6CVF9Pe3Q_e0YX7B_EU/pub#h.4ey3lso90bh3:~:text=for%20field%20details.-,8.4%20Fetch%20Conference,-ResellerAdmin/CompanyAdmin) including recordings, transcriptions, files shared and screen shots taken.  You can embed these items directly into your application easily.
 
 
 ## Web2Phone Developer Guide
-If you have your own white label domain go to the white label  [Quick Start Guide](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.rbbez3wtq9ue) steps [Creating a company & subscribing to a plan](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.dt8hnys6yn4v) and [Creating a meeting Host](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.4i981iwfcuye).  
+If you have your own white label domain go to the white label [Quick Start Guide](https://github.com/iotum/community/wiki/White-Label-Quick-Start-Guide) steps for creating a company & subscribing to a plan and creating a meeting Host.
 
-If you are using the Iotum.com domain and embedding a web2phone solution into your website, you can skip that step and just follow the steps in this section.
+If you are using the iotum.com domain and embedding a web2phone solution into your website, you can skip that step and just follow the steps in this section.
 
 The meeting Host will be your user, i.e. a doctor on your platform being called by a patient for example.  Having your user as a meeting host will make it easier to organize all of your user’s call data.
 
 In this use case of a patient in your web application that will initiate a phone call to a doctor you’ll need to follow the steps below.
 
-Configure the controls you’ll need displayed in the UI and hide everything else.  See [9.8 Hiding and displaying controls](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.ywjffe2fmrxb).  We recommend only displaying the microphone/mute control and the end/hang up control.  Contact us to have your whitelabel and/or company controls configured.
+Configure the controls you’ll need displayed in the UI and hide everything else.  See [9.8 Hiding and displaying controls (deprecated)](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.ywjffe2fmrxb).  We recommend only displaying the microphone/mute control and the end/hang up control.  Contact us to have your whitelabel and/or company controls configured.
 
 ### Create web to phone call
-1. Create a conference for the phone call [8.2 Create Reservationless Conference](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.n6yzcuar9uh4)
+1. Create a conference for the phone call [8.2 Create Reservationless Conference](https://docs.google.com/document/d/e/2PACX-1vTQLLmvJpuTZqZVxxwvra4UPEjXURsaUyl0gf8ZCTEks0zzxaVYIczrVgIn-6CVF9Pe3Q_e0YX7B_EU/pub#h.4ey3lso90bh3:~:text=of%20these%20responses.-,8.2%20Create%20Reservationless%20Conference,-ResellerAdmin/CompanyAdmin)
    1. Optionally use secure_url or one_time_access_code options for greater security 
-1. Use the conference id returned in step 1 to embed the conference into your application [9.1 Embedding in a web application](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.4nagvvrzzbg7) using the following options:
+1. Use the conference id returned in step 1 to embed the conference into your application [9.1 Embedding in a web application (deprecated)](https://docs.google.com/document/d/1E_GX6D0omSlU4dIiuvhiKHzPF19hnDCmAwpJwf_AfYI/edit#heading=h.4nagvvrzzbg7) using the following options:
    1. skip_join=true
    1. events=true
 1. Initiate the phone call using [8.12 Dial Out](https://docs.google.com/document/d/e/2PACX-1vTQLLmvJpuTZqZVxxwvra4UPEjXURsaUyl0gf8ZCTEks0zzxaVYIczrVgIn-6CVF9Pe3Q_e0YX7B_EU/pub#h.4ey3lso90bh3:~:text=all%20the%20occurrences.-,8.12%20Dial%20Out,-Dial%20a%20phone) API.
