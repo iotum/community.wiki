@@ -175,12 +175,7 @@ To configure the application within the  system there are 2 pieces of informatio
 
 This is the name displayed on the authorization page and should relate to your service, for example the Google Calendar service is configured for  and shown as:
 
-
-
-<p id="gdcalert18" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image14.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert19">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image14.png "image_tooltip")
+<img width="599" alt="image" src="https://github.com/iotum/community/assets/84786667/22c58279-43ea-4e17-96b5-207851d36c9a">
 
 
 In the above example the logo is set based on the domain being used and this will already be configured, the text is constructed based on:
