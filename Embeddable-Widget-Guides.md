@@ -19,7 +19,7 @@ You can embed the following components into your own mobile or web application:
 
 ## 9.1 Integrating the Meeting Room Widget
 
-Using a conference room url obtained from [8.1 Schedule Conference](https://docs.google.com/document/d/e/2PACX-1vTQLLmvJpuTZqZVxxwvra4UPEjXURsaUyl0gf8ZCTEks0zzxaVYIczrVgIn-6CVF9Pe3Q_e0YX7B_EU/pub#h.4ey3lso90bh3:~:text=in%20the%20series.-,8.1%20Schedule%20Conference,-ResellerAdmin/CompanyAdmin), [8.2 Create Reservationless Conference](https://docs.google.com/document/d/e/2PACX-1vTQLLmvJpuTZqZVxxwvra4UPEjXURsaUyl0gf8ZCTEks0zzxaVYIczrVgIn-6CVF9Pe3Q_e0YX7B_EU/pub#h.4ey3lso90bh3:~:text=of%20these%20responses.-,8.2%20Create%20Reservationless%20Conference,-ResellerAdmin/CompanyAdmin) or from the Host Account created using [6.1 Create Host Account](https://docs.google.com/document/d/e/2PACX-1vTQLLmvJpuTZqZVxxwvra4UPEjXURsaUyl0gf8ZCTEks0zzxaVYIczrVgIn-6CVF9Pe3Q_e0YX7B_EU/pub#h.4ey3lso90bh3:~:text=and%20conference%20calls.-,6.1%20Create%20Host%20Account,-ResellerAdmin/CompanyAdmin) you can direct your users into a video conference session.
+Using a conference room url obtained from [8.1 Schedule Conference](https://github.com/iotum/community/wiki/REST-APIs-&-Webhooks#81-schedule-conference), [8.2 Create Reservationless Conference](https://github.com/iotum/community/wiki/REST-APIs-&-Webhooks#82-create-reservationless-conference) or from the Host Account created using [6.1 Create Host Account](https://github.com/iotum/community/wiki/REST-APIs-&-Webhooks#61-create-host-account) you can direct your users into a video conference session.
 
 There are two options for integration using our JavaScript SDK:
 1. Embed the meeting room directly into a container element in your own web application.
