@@ -78,8 +78,8 @@ Optional parameters:
 <iframe allow="camera;microphone;fullscreen;display-capture" src="[your-domain].com/auth?host_id=8&login_token_public_key=a1b2c3d4e5f6&redirect_url=/conf/meetings/upcoming&after_call_url=https://en.wikipedia.org" />
 ```
 
-# Signing Into Iotum using Partner Authority
-**With the OpenID Connect protocol**
+# Open ID Connect Protocol
+**Signing Into Iotum using Partner Authority**
 
 <img width="862" alt="image" src="https://github.com/iotum/community/assets/84786667/bc7fdca4-4e13-49e4-bb51-64fe397b3aa4">
 
