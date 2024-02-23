@@ -1,5 +1,5 @@
 **Menu**
-- [Introduction](https://github.com/iotum/community/wiki/Introduction)
+- [Home](https://github.com/iotum/community/wiki)
 - [White Label Quick Start Guide](https://github.com/iotum/community/wiki/White-Label-Quick-Start-Guide)
 - [White Label Mobile and Desktop Application Guide](https://github.com/iotum/community/wiki/Whitelabel-Mobile-and-Desktop-Application-Guide) 
 - [Embeddable Widget Guides](https://github.com/iotum/community/wiki/Embeddable-Widget-Guides) 
