@@ -84,13 +84,13 @@ Optional parameters:
 <img width="862" alt="image" src="https://github.com/iotum/community/assets/84786667/bc7fdca4-4e13-49e4-bb51-64fe397b3aa4">
 
 
-### Important Goals
+**Important Goals**
 
 1. Gsuite like authentication experience for partners when Iotum Meetings is running on their own domain
 2. Seamless authentication into Iotum Meetings for partners on a different domain
 3. Standards based secure cross server authentication
 
-### The OpenID Connect Protocol
+**The OpenID Connect Protocol**
 
 - OpenID Connect is a combination of the Oauth2 communication protocol and the OpenID identity protocol.
 
@@ -102,7 +102,7 @@ Optional parameters:
 
 - Using this standard gives both Iotum and our partners access to well-used and well-tested libraries, allowing us to implement cross-server authentication without reinventing the wheel.
 
-### Generalized Flow
+**Generalized Flow**
 
 1. The partner provides Iotum an Oauth private key for backend communication
 2. The partner will supply an authentication token for the user
@@ -112,28 +112,28 @@ Optional parameters:
 
 We intend to support several different scenarios that implement this flow, these are explained in detail below.
 
-### Scenario A: User has no session active in the partner app, and visits Iotum Meetings
+**Scenario A: User has no session active in the partner app, and visits Iotum Meetings**
 
 <img width="943" alt="image" src="https://github.com/iotum/community/assets/84786667/a97bfaca-7fce-4c74-8a58-28aa6ce75bb2">
 <img width="442" alt="image" src="https://github.com/iotum/community/assets/84786667/85b0abec-2ce8-41ed-95fb-1832346781d5">
 
-### Scenario B: User has a session active in the partner app, and visits Iotum Meetings
+**Scenario B: User has a session active in the partner app, and visits Iotum Meetings**
 
 <img width="450" alt="image" src="https://github.com/iotum/community/assets/84786667/e590aed4-b6db-44bc-aaa4-029f1bf77eb8">
 
-### Scenario C: User logs into the partner app and then clicks a link out to Iotum Meetings
+**Scenario C: User logs into the partner app and then clicks a link out to Iotum Meetings**
 
 <img width="732" alt="image" src="https://github.com/iotum/community/assets/84786667/40a95914-eb2c-4ad1-b3fa-85ed3a78195d">
 
-### Scenario D: User visits Iotum Meetings with an active session
+**Scenario D: User visits Iotum Meetings with an active session**
 
 <img width="619" alt="image" src="https://github.com/iotum/community/assets/84786667/dc735822-4b3a-4af1-b8aa-b690d1c054e8">
 
-### Scenario E: User with an active Iotum Meetings session linked from partner
+**Scenario E: User with an active Iotum Meetings session linked from partner**
 
 <img width="644" alt="image" src="https://github.com/iotum/community/assets/84786667/7d8c7fbe-f249-41c9-a129-a66eb4012061">
 
-### Scenario F: Embedding the Authentication Token in a Cookie
+**Scenario F: Embedding the Authentication Token in a Cookie**
 
 _Inspired by Google's implementation, this optional version is an adaptation from the OpenID Connect protocol. It can be used if the partner site and the Iotum Meetings app are on different subdomains of the same domain. This diagram is a variant of Scenario C but the domain level cookie could also be used for scenarios A and B._
 
@@ -141,10 +141,10 @@ _Inspired by Google's implementation, this optional version is an adaptation fro
 
 <img width="692" alt="image" src="https://github.com/iotum/community/assets/84786667/d7887db4-2091-49eb-aba6-b3d3c7516b9e">
 
-### User already signed into the partner application seamless navigation to Iotum Meetings
+**User already signed into the partner application seamless navigation to Iotum Meetings**
 
 
-### Difference versus OpenID Connect
+**Difference versus OpenID Connect**
 
 - User would not necessarily authorize UserInfo grants via a prompt. (“Allow Iotum Meetings to see your: Email”) It’s up to the partner to decide whether to present a prompt of this kind.
 
