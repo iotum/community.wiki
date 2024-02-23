@@ -10,7 +10,7 @@
    - [Streaming Widgets](https://github.com/iotum/community/wiki/Embeddable-Widget-Guides#93-embedding-the-live-streaming-widget)
 - [Embeddable Widget SDK](https://github.com/iotum/callbridge-js)
 - [REST APIs & Webhooks](https://github.com/iotum/community/wiki/REST-APIs-&-Webhooks)
-- Single Sign On 
-   - Section 10 of API documentation
-   - Open ID Connect - https://docs.google.com/document/d/e/2PACX-1vRzvLZF39RoupCr8Mos3nCiefj5q3thRN1hGEvA9cS4tWxYRbhlyUiC5ROJ25DluQK-Zscll94Fggxl/pup 
-   - OAuth - section 12 of API documentation
+- [Single Sign On](https://github.com/iotum/community/wiki/Single-Sign-On) 
+   - [Signing in on behalf of Hosts (SSO)](https://github.com/iotum/community/wiki/Single-Sign-On#100-signing-in-on-behalf-of-hosts-sso)
+   - [Open ID Connect](https://github.com/iotum/community/wiki/Single-Sign-On#open-id-connect-protocol)
+   - [OAuth] (https://github.com/iotum/community/wiki/Single-Sign-On#120-oauth)
