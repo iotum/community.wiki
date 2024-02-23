@@ -1,1 +1,1 @@
-Welcome to the community wiki!
+# Welcome to iotum's Communication Cloud Partner Handbook
