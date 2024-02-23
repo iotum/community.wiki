@@ -3332,7 +3332,7 @@ Webhook events are sent as an HTTP post to the endpoint URL you specify. The req
 
 
 
-* **event: **conference_end
+* **event:** conference_end
 * **payload**
     * **host_id:** unique identifier for the conference’s host (can be used with host methods above)
     * **company_id**: unique identifier for the company the conference’s host belongs to (can be used with company methods above)
