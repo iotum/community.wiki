@@ -2935,7 +2935,7 @@ The implementation supports a subset of the iCalendar RRULE options which are de
 | Available Fields | Description |
 |--------------------------------|---------------------------|
 | **FREQ**: | DAILY, WEEKLY or MONTHLY |
-| **INTERVAL**: Interval between days, weeks or months. |
+| **INTERVAL**: | Interval between days, weeks or months. |
 | **UNTIL**: | End date for the recurring schedule, note this should just be date and will include the date in the schedule. |
 | **COUNT**: | Number of occurrences |
 | **BYDAY**: | For weekly this is MO, TU, WE, TH, FR, SA, SU, multiple days are supported. For Monthly this is the same set of days but prefixed by the week, so 2WE is the 2nd Wednesday. |
