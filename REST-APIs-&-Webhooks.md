@@ -320,9 +320,9 @@ Response body (application/json):
 
 
 
-* **slug: **an alphabetic unique identifier for the product
-* **name**: a human-readable name of the product
-* **plan**: boolean, whether the product is a plan [true] or an add-on [false]
+* **slug:** an alphabetic unique identifier for the product
+* **name:** a human-readable name of the product
+* **plan:** boolean, whether the product is a plan [true] or an add-on [false]
 
 
 ## 5.2 Create Subscription
@@ -350,8 +350,8 @@ Response body (application/json): "OK"
 
 
 
-* **company_id**: The id of the company you wish to add this Subscription to.
-* **slug**: alphabetic unique identifier for the product to add (see fetch_products above)
+* **company_id:** The id of the company you wish to add this Subscription to.
+* **slug:** alphabetic unique identifier for the product to add (see fetch_products above)
 * **switch_plan (optional)**
     * If specified and set to the subscription ID of one of the company’s current plans, that plan will be canceled and used in to prorate the initial amount of the new plan (plan switching)
     * If set to null, the current plan(s) of the company will not be canceled and instead the company will be subscribed to the provided plan in addition to their existing plan(s).
