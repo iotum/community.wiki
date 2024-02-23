@@ -2931,32 +2931,27 @@ Recurring conferences can be created by including a schedule parameter in the li
 
 The implementation supports a subset of the iCalendar RRULE options which are detailed below.
 
-Available fields are:
 
-> **FREQ**: DAILY, WEEKLY or MONTHLY
-> **INTERVAL**: Interval between days, weeks or months.
-> **UNTIL**: End date for the recurring schedule, note this should just be date and will include the date in the schedule.
-> **COUNT**: Number of occurrences
-> **BYDAY**: For weekly this is MO, TU, WE, TH, FR, SA, SU, multiple days are supported. For Monthly this is the same set of days but prefixed by the week, so 2WE is the 2nd Wednesday.
-> **BYMONTHDAY**: Only applicable to monthly and specifies the day of the month, note negative numbers can be used to indicate the reference is from the end of the month rather than the start.
+| Available Fields | Description |
+|--------------------------------|---------------------------|
+| **FREQ**: | DAILY, WEEKLY or MONTHLY |
+| **INTERVAL**: Interval between days, weeks or months. |
+| **UNTIL**: | End date for the recurring schedule, note this should just be date and will include the date in the schedule. |
+| **COUNT**: | Number of occurrences |
+| **BYDAY**: | For weekly this is MO, TU, WE, TH, FR, SA, SU, multiple days are supported. For Monthly this is the same set of days but prefixed by the week, so 2WE is the 2nd Wednesday. |
+| **BYMONTHDAY**: | Only applicable to monthly and specifies the day of the month, note negative numbers can be used to indicate the reference is from the end of the month rather than the start. |
 
 | **Description**                | **Example Rule**          |
 |--------------------------------|---------------------------|
 | **Daily every other day:**     | FREQ=DAILY;INTERVAL=2     |
 | **Daily until specific date:** | FREQ=DAILY;UNTIL=20211231 |
 | **Weekly on Monday and Wednesday:** | FREQ=WEEKLY;COUNT=10;BYDAY=MO,WE |
-|                                |                           |
-|                                |                           |
-|                                |                           |
-
-Example rules are:
-
+| **Monthly, second Wednesday of the month, every other month:** | FREQ=MONTHLY;COUNT=10;INTERVAL=2;BYDAY=2WE |
+| **Monthly, last Friday of the month,every month:** | FREQ=MONTHLY;COUNT=10;INTERVAL=1;BYDAY=-1FR |
+| **Monthly, 10th day of the month:**| FREQ=MONTHLY;COUNT=10;INTERVAL=1;BYMONTHDAY=10 |
+| **Monthly on the third-to-the-last day of the month, forever:** | FREQ=MONTHLY;BYMONTHDAY=-3 |
 
 
-**Monthly, second Wednesday of the month, every other month:** FREQ=MONTHLY;COUNT=10;INTERVAL=2;BYDAY=2WE
-**Monthly, last Friday of the month,every month:** FREQ=MONTHLY;COUNT=10;INTERVAL=1;BYDAY=-1FR
-**Monthly, 10th day of the month:** FREQ=MONTHLY;COUNT=10;INTERVAL=1;BYMONTHDAY=10
-**Monthly on the third-to-the-last day of the month, forever:** FREQ=MONTHLY;BYMONTHDAY=-3
 
 **Request and Response**
 
