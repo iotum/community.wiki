@@ -3,10 +3,10 @@ Provisioning customers and their users is pretty straightforward using the APIs 
 ## User Account Setup
 ### Creating a company & subscribing to a plan
 _Note: This step is only required when you have your own white labeled domain for your integration.  For developers integrating on callbrige.com you can skip this guide._
-1. Somewhere in your admin interface would be a way to enable our video service for that customer/company.  You would call "Create Company" outlined in [4.1 Create a Company](https://github.com/iotum/community/wiki/REST-APIs-&-Webhooks#41-create-a-company).
-2. Then you would subscribe to the company to a plan.  The plans simply define which features on the video platform are available to the meeting Host.  Plans can be completely customized for each Reseller.  Subscribing to a plan is done using [5.2 Create Subscription](https://github.com/iotum/community/wiki/REST-APIs-&-Webhooks#52-create-subscription).
+1. Somewhere in your admin interface would be a way to enable our video service for that customer/company.  You would call "Create Company" outlined in [4.1 Create a Company](https://github.com/iotum/community/wiki/REST-APIs#41-create-a-company).
+2. Then you would subscribe to the company to a plan.  The plans simply define which features on the video platform are available to the meeting Host.  Plans can be completely customized for each Reseller.  Subscribing to a plan is done using [5.2 Create Subscription](https://github.com/iotum/community/wiki/REST-APIs#52-create-subscription).
 ### Creating a meeting Host
-1. Once the company has a subscription to a plan, then you can automatically or manually start creating meeting Hosts on our platform that belong to the company using [6.1 Create Host Account](https://github.com/iotum/community/wiki/REST-APIs-&-Webhooks#61-create-host-account). Once the Host is created you're ready to direct that user to their white labeled meetings dashboard.
+1. Once the company has a subscription to a plan, then you can automatically or manually start creating meeting Hosts on our platform that belong to the company using [6.1 Create Host Account](https://github.com/iotum/community/wiki/REST-APIs#61-create-host-account). Once the Host is created you're ready to direct that user to their white labeled meetings dashboard.
 
 Of course there are many more APIs and capabilities outlined in this document.  The above steps simply serve as a quick and easy way to get started.
 
@@ -16,18 +16,18 @@ If you have your own white label domain go to the white label [Quick Start Guide
 If you are using the Iotum.com domain and embedding an Embedded Video Meeting into your application, you can skip that step and just follow the steps in this section.
 
 1. Create a conference now or you can use our scheduling API:
-   1. [8.2 Create Reservationless Conference](https://github.com/iotum/community/wiki/REST-APIs-&-Webhooks#82-create-reservationless-conference) will create a conference that can be used immediately in your application
-   1. [8.1 Schedule Conference](https://github.com/iotum/community/wiki/REST-APIs-&-Webhooks#81-schedule-conference) can be used to schedule the conference in the future.  This API will take care of sending email and calendar invitations and reminders.
+   1. [8.2 Create Reservationless Conference](https://github.com/iotum/community/wiki/REST-APIs#82-create-reservationless-conference) will create a conference that can be used immediately in your application
+   1. [8.1 Schedule Conference](https://github.com/iotum/community/wiki/REST-APIs#81-schedule-conference) can be used to schedule the conference in the future.  This API will take care of sending email and calendar invitations and reminders.
    2. Optionally use secure_url or one_time_access_code options for greater security 
 2. Use the conference url returned in step 1 to either pop the meeting out into a new browser tab or embed the conference into your application.
    1. [Callbridge.js WidgetOptions](https://github.com/iotum/callbridge-js/blob/main/wiki/README.md#meetingoptions).  The meeting SDK can also be used to pop the meeting out into a new tab from your JavaScript application.
 3. Use the SDK events in [9.5 SDK Events and Actions (deprecated)](https://github.com/iotum/callbridge-js/blob/main/wiki/classes/Meeting.md) to dynamically update your UI based on meeting events.
-4. Use web hooks described in [11.0 Webhooks](https://github.com/iotum/community/wiki/REST-APIs-&-Webhooks#110-webhooks) to be notified on your server when the meeting:
+4. Use web hooks described in [11.0 Webhooks](https://github.com/iotum/community/wiki/Webhooks#110-webhooks) to be notified on your server when the meeting:
    1. Starts
    2. Ends
    3. Recording is ready
    4. Transcript is ready
-5. When the meeting is over you can retrieve all the meeting data using [8.4 Fetch Conference](https://github.com/iotum/community/wiki/REST-APIs-&-Webhooks#84-fetch-conference) including recordings, transcriptions, files shared and screen shots taken.  You can embed these items directly into your application easily.
+5. When the meeting is over you can retrieve all the meeting data using [8.4 Fetch Conference](https://github.com/iotum/community/wiki/REST-APIs#84-fetch-conference) including recordings, transcriptions, files shared and screen shots taken.  You can embed these items directly into your application easily.
 
 
 ## Web2Phone Developer Guide
@@ -42,13 +42,13 @@ In this use case of a patient in your web application that will initiate a phone
 Configure the controls you’ll need displayed in the UI and hide everything else.  See [9.12 Hiding and displaying controls](https://github.com/iotum/community/wiki/Embeddable-Widget-Guides#912-hiding-and-displaying-controls).  We recommend only displaying the microphone/mute control and the end/hang up control.  Contact us to have your whitelabel and/or company controls configured.
 
 ### Create web to phone call
-1. Create a conference for the phone call [8.2 Create Reservationless Conference](https://github.com/iotum/community/wiki/REST-APIs-&-Webhooks#82-create-reservationless-conference)
+1. Create a conference for the phone call [8.2 Create Reservationless Conference](https://github.com/iotum/community/wiki/REST-APIs#82-create-reservationless-conference)
    1. Optionally use secure_url or one_time_access_code options for greater security 
 1. Use the conference id returned in step 1 to embed the conference into your application [9.1 Embedding in a web application](https://github.com/iotum/community/wiki/Embeddable-Widget-Guides#91-integrating-the-meeting-room-widget) using the following options:
    1. skip_join=true
    1. events=true
-1. Initiate the phone call using [8.12 Dial Out](https://github.com/iotum/community/wiki/REST-APIs-&-Webhooks#812-dial-out) API.
+1. Initiate the phone call using [8.12 Dial Out](https://github.com/iotum/community/wiki/REST-APIs#812-dial-out) API.
 1. Use the SDK events in [9.5 SDK Events and Actions 
 (deprecated)](https://docs.google.com/document/d/e/2PACX-1vTQLLmvJpuTZqZVxxwvra4UPEjXURsaUyl0gf8ZCTEks0zzxaVYIczrVgIn-6CVF9Pe3Q_e0YX7B_EU/pub#h.4ey3lso90bh3:~:text=fullscreen%20the%20player.-,9.4%20Embedding%20in%20an%20Android%20Application,-In%20order%20to) to dynamically update your UI if the phone call is ended by either the local or remote party.
-1. Use web hooks described in [11.0 Webhooks](https://github.com/iotum/community/wiki/REST-APIs-&-Webhooks#110-webhooks) to be notified on your server when the phone call is answered and when it ends.
+1. Use web hooks described in [11.0 Webhooks](https://github.com/iotum/community/wiki/Webhooks#110-webhooks) to be notified on your server when the phone call is answered and when it ends.
 
