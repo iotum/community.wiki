@@ -1962,8 +1962,8 @@ Response body (application/json): \
     If omitted will default to conversation.
 
 * **participants**: List of contact IDs to be included as participants.
-* **participant_emails: **Alternatively participants can be listed via emails with moderators specified. If a participant’s emails is not on the host’s contact list, it will be added.
-* **broadcast_stream_url: _Optional. _**The url to a MP4 video file that will automatically stream to the webinar and streaming pages at the exact start time of the conference. The URL must be publicly accessible during the scheduled time.
+* **participant_emails:** Alternatively participants can be listed via emails with moderators specified. If a participant’s emails is not on the host’s contact list, it will be added.
+* **broadcast_stream_url:** _Optional._ The url to a MP4 video file that will automatically stream to the webinar and streaming pages at the exact start time of the conference. The URL must be publicly accessible during the scheduled time.
 
 **Response:**
 
@@ -1973,8 +1973,8 @@ Response body (application/json): \
 * **subject**: Subject
 * **agenda**: Agenda
 * **start**: Start time, this works in conjunction with the time_zone to indicate the correct time.
-* **end_time: **The scheduled end time, according to the specified duration.
-* **active: **Whether the call is active (is scheduled for the current time or has live participants)
+* **end_time:** The scheduled end time, according to the specified duration.
+* **active:** Whether the call is active (is scheduled for the current time or has live participants)
 * **time_zone**: Time zone associated with the start time. Values are those (e.g. US/Central, Europe/London, Asia/Tokyo, etc.) in the IANA Time Zone database (https://www.iana.org/time-zones)
 * **duration**: In minutes.
 * **auto_record**: Indicates whether the conference will be recorded automatically and the format.
@@ -1984,12 +1984,12 @@ Response body (application/json): \
 * **security_pin**: Pin required to access the conference.
 * **mute_mode**: The initial participant mute settings.Values as per the request.
 * **participants**: List of participants in the conference, note the organizer is always included in the list. These are contact_id’s that can be used with contact/fetch and other contact methods.
-* **moderators: **List of moderators in the conference. These are contact_id’s that can be used with contact/fetch and other contact methods.
-* **room_url: **the URL for the meeting room. Can be navigated to in a browser to join the meeting.
+* **moderators:** List of moderators in the conference. These are contact_id’s that can be used with contact/fetch and other contact methods.
+* **room_url:** the URL for the meeting room. Can be navigated to in a browser to join the meeting.
 * **recordings:** information about recordings made during the conference. For create, update, create/reservationless, will be an empty array [], as these return information about future conferences; however, see conference/fetch below for the substantive response for past conferences
 * **is_streaming:** Boolean. Indicates if the conference is currently streaming
 * **moderator_token:** If this token is provided in the call URL with the query param moderator_token=’token’, then the participant will join the call as a moderator. See [8.0.1 Access Code and Moderator PIN life cycle](#8-0-1-access-code-and-moderator-pin-life-cycle-54) for more details.
-* **broadcast_stream: **An object containing the source url and state of the broadcast stream. The source url being the url to the source video file being streamed and the state of that stream: null | 'NEW' | 'STARTED' | 'STOPPED' | 'FAILED'.
+* **broadcast_stream:** An object containing the source url and state of the broadcast stream. The source url being the url to the source video file being streamed and the state of that stream: null | 'NEW' | 'STARTED' | 'STOPPED' | 'FAILED'.
 
 The above response is returned by the other API calls as well:
 
@@ -2095,8 +2095,8 @@ Response body (application/json): \
 * **subject**: Subject
 * **agenda**: Agenda
 * **start**: Start time, this works in conjunction with the time_zone to indicate the correct time.
-* **end_time: **The scheduled end time, according to the specified duration.
-* **active: **Whether the call is active (is scheduled for the current time or has live participants)
+* **end_time:** The scheduled end time, according to the specified duration.
+* **active:** Whether the call is active (is scheduled for the current time or has live participants)
 * **time_zone**: Time zone associated with the start time. Values are those (e.g. US/Central, Europe/London, Asia/Tokyo, etc.) in the IANA Time Zone database (https://www.iana.org/time-zones)
 * **duration**: In minutes.
 * **auto_record**: Indicates whether the conference will be recorded automatically and the format.
@@ -2105,8 +2105,8 @@ Response body (application/json): \
 * **one_time_access_code**: When the request has one_time_access_code set to true this field contains the conference access code. See [8.0.1 Access Code and Moderator PIN life cycle](#8-0-1-access-code-and-moderator-pin-life-cycle-54) for more details.
 * **mute_mode**: The initial participant mute settings.
 * **participants**: List of participants in the conference, note the organizer is always included in the list. These are contact_id’s that can be used with contact/fetch and other contact methods.
-* **moderators: **List of moderators in the conference. These are contact_id’s that can be used with contact/fetch and other contact methods.
-* **room_url: **the URL for the meeting room. Can be navigated to in a browser to join the meeting.
+* **moderators:** List of moderators in the conference. These are contact_id’s that can be used with contact/fetch and other contact methods.
+* **room_url:** the URL for the meeting room. Can be navigated to in a browser to join the meeting.
 * **recordings:** information about recordings made during the conference. For create, update, create/reservationless, will be an empty array [], as these return information about future conferences; however, see conference/fetch below for the substantive response for past conferences
 * **is_streaming:** Boolean. Indicates if the conference is currently streaming
 * **moderator_token:** If this token is provided in the call URL with the query param moderator_token=’token’, then the participant will join the call as a moderator. See [8.0.1 Access Code and Moderator PIN life cycle](#8-0-1-access-code-and-moderator-pin-life-cycle-54) for more details.
@@ -2213,8 +2213,8 @@ Response body (application/json): \
 * **subject**: Subject
 * **agenda**: Agenda
 * **start**: Start time, this works in conjunction with the time_zone to set the correct time.
-* **end_time: **The scheduled end time, according to the specified duration.
-* **active: **Whether the call is active (is scheduled for the current time or has live participants)
+* **end_time:** The scheduled end time, according to the specified duration.
+* **active:** Whether the call is active (is scheduled for the current time or has live participants)
 * **time_zone**: Time zone associated with the start time. Values are those (e.g. US/Central, Europe/London, Asia/Tokyo, etc.) in the IANA Time Zone database (https://www.iana.org/time-zones)
 * **duration**: In minutes.
 * **auto_record**: Optional. Indicates whether the conference should be recorded automatically and the format, allowable values are: none, audio, video. If omitted will default to none.
@@ -2230,7 +2230,7 @@ Response body (application/json): \
     If omitted will default to conversation.
 
 * **participants**: List of contact IDs to be included as participants.
-* **participant_emails: **Alternatively participants can be listed via emails with moderators specified. If a participant’s emails is not on the host’s contact list, it will be added:
+* **participant_emails:** Alternatively participants can be listed via emails with moderators specified. If a participant’s emails is not on the host’s contact list, it will be added:
 
 <table>
   <tr>
@@ -2366,7 +2366,7 @@ When given a request parameter of “output” set to “detail”, the response
 * **participants**: information about the participants (including those invited) of the conference, and there call descriptive record (CDR) data.
 * **chat_messages**: a list of all public chat messages.
 * **uploaded_documents**: a list of drive files uploaded over chat during the conference.
-* **Recordings: **a list of all audio and video recordings, including the speech to text transcript.
+* **Recordings:** a list of all audio and video recordings, including the speech to text transcript.
 
 **Example of Detailed Conference Output:**
 
@@ -2629,10 +2629,10 @@ Refer to the Schedule Conference response for details of other fields, except:
 
 
 * **recordings:** information about recordings made during the conference. An array of:
-    * **id: **unique identifier for the recording
+    * **id:** unique identifier for the recording
     * **start_time**
     * **end_time**
-    * **type: **‘audio’ or ‘video’
+    * **type:** ‘audio’ or ‘video’
     * **publishing_state: **‘processing’ or ‘published’. ‘processing’ indicates that the recording is still undergoing final post-processing (the conference has likely just ended). Repeat the fetch in a few minutes.
     * **download_link:** a link directly to the mp3 of an audio recording, or mp4 of a video recording (once the publishing state is ‘published’)
 
@@ -2712,7 +2712,7 @@ Response body (application/json):
 
 **Response:**
 
-A list of scheduled conferences,** **refer to the Schedule Conference response for field details, and to the previous section, fetch, for details specifically about **recordings**.
+A list of scheduled conferences, refer to the Schedule Conference response for field details, and to the previous section, fetch, for details specifically about **recordings**.
 
 
 ## 8.6 Cancel Conference
@@ -2888,7 +2888,7 @@ Response body (application/json):
 
 
 
-* **count: **number of livestream viewers currently viewing the livestream
+* **count:** number of livestream viewers currently viewing the livestream
 
 
 ## 8.10 Stop Streaming
@@ -3099,7 +3099,7 @@ Response body (application/json):
 
 
 
-* **dialout_status: **status of the dialout request. In initial implementation, always ‘new’.
+* **dialout_status:** status of the dialout request. In initial implementation, always ‘new’.
 
 
 ## 8.13 Send Message
@@ -3346,7 +3346,7 @@ Webhook events are sent as an HTTP post to the endpoint URL you specify. The req
 
 
 * **event:** string, the type of event, _conference_start, conference_end_, etc. See values in the individual sections below
-* **payload: **string, _escaped and serialized JSON_ representing details of about the event, which depend on the type, see below.
+* **payload:** string, _escaped and serialized JSON_ representing details of about the event, which depend on the type, see below.
 
 
 `POST`
@@ -3363,7 +3363,7 @@ Webhook events are sent as an HTTP post to the endpoint URL you specify. The req
 
 
 
-* **event: **conference_start
+* **event:** conference_start
 * **payload**
     * **host_id:** unique identifier for the conference’s host (can be used with host methods above)
     * **company_id**: unique identifier for the company the conference’s host belongs to (can be used with company methods above)
@@ -3385,7 +3385,7 @@ Webhook events are sent as an HTTP post to the endpoint URL you specify. The req
 
 
 
-* **event: **start_recording
+* **event:** start_recording
 * **payload**
     * **host_id:** unique identifier for the conference’s host (can be used with host methods above)
     * **company_id**: unique identifier for the company the conference’s host belongs to (can be used with company methods above)
@@ -3396,7 +3396,7 @@ Webhook events are sent as an HTTP post to the endpoint URL you specify. The req
 
 
 
-* **event: **stop_recording
+* **event:** stop_recording
 * **payload**
     * **host_id:** unique identifier for the conference’s host (can be used with host methods above)
     * **company_id**: unique identifier for the company the conference’s host belongs to (can be used with company methods above)
@@ -3407,7 +3407,7 @@ Webhook events are sent as an HTTP post to the endpoint URL you specify. The req
 
 
 
-* **event: **start_streaming
+* **event:** start_streaming
 * **payload**
     * **host_id:** unique identifier for the conference’s host (can be used with host methods above)
     * **company_id**: unique identifier for the company the conference’s host belongs to (can be used with company methods above)
@@ -3418,7 +3418,7 @@ Webhook events are sent as an HTTP post to the endpoint URL you specify. The req
 
 
 
-* **event: **stop_streaming
+* **event:** stop_streaming
 * **payload**
     * **host_id:** unique identifier for the conference’s host (can be used with host methods above)
     * **company_id**: unique identifier for the company the conference’s host belongs to (can be used with company methods above)
@@ -3429,7 +3429,7 @@ Webhook events are sent as an HTTP post to the endpoint URL you specify. The req
 
 
 
-* **event: **recording_ready
+* **event:** recording_ready
 * **payload**
     * **host_id:** unique identifier for the conference’s host (can be used with host methods above)
     * **company_id**: unique identifier for the company the conference’s host belongs to (can be used with company methods above)
@@ -3442,7 +3442,7 @@ Webhook events are sent as an HTTP post to the endpoint URL you specify. The req
 
 
 
-* **event: **transcription_ready
+* **event:** transcription_ready
 * **payload**
     * **host_id:** unique identifier for the conference’s host (can be used with host methods above)
     * **company_id**: unique identifier for the company the conference’s host belongs to (can be used with company methods above)
@@ -3453,7 +3453,7 @@ Webhook events are sent as an HTTP post to the endpoint URL you specify. The req
 
 
 
-* **event: **enter_livestream
+* **event:** enter_livestream
 * **payload**
     * **host_id:** unique identifier for the conference’s host (can be used with host methods above)
     * **company_id**: unique identifier for the company the conference’s host belongs to (can be used with company methods above)
@@ -3465,7 +3465,7 @@ Webhook events are sent as an HTTP post to the endpoint URL you specify. The req
 
 
 
-* **event: **leave_livestream
+* **event:** leave_livestream
 * **payload**
     * **host_id:** unique identifier for the conference’s host (can be used with host methods above)
     * **company_id**: unique identifier for the company the conference’s host belongs to (can be used with company methods above)
@@ -3478,20 +3478,20 @@ Webhook events are sent as an HTTP post to the endpoint URL you specify. The req
 
 
 
-* **event: **stream_preview_updated
+* **event:** stream_preview_updated
 * **payload**
     * **host_id:** unique identifier for the conference’s host (can be used with host methods above)
     * **company_id**: unique identifier for the company the conference’s host belongs to (can be used with company methods above)
     * **conference_id**: unique identifier for the conference (can be used with conference methods above)
     * **video_url**: S3 link containing the video preview file in mp4 format
-    * **image_url: **(Optional) S3 link containing the image preview file in jpg format
+    * **image_url:** (Optional) S3 link containing the image preview file in jpg format
 
 
 ## 11.13 Profile Picture Upload Success
 
 
 
-* **event: **profile_picture_upload_success
+* **event:** profile_picture_upload_success
 * **payload**
     * **host_id:** unique identifier for the conference’s host (can be used with host methods above)
     * **company_id**: unique identifier for the company the conference’s host belongs to (can be used with company methods above)
@@ -3501,7 +3501,7 @@ Webhook events are sent as an HTTP post to the endpoint URL you specify. The req
 
 
 
-* **event: **profile_picture_upload_failure
+* **event:** profile_picture_upload_failure
 * **payload**
     * **host_id:** unique identifier for the conference’s host (can be used with host methods above)
     * **company_id**: unique identifier for the company the conference’s host belongs to (can be used with company methods above)
@@ -3511,26 +3511,26 @@ Webhook events are sent as an HTTP post to the endpoint URL you specify. The req
 
 
 
-* **event: **enter_conference
+* **event:** enter_conference
 * **payload**
     * **host_id:** unique identifier for the conference’s host (can be used with host methods above)
     * **company_id**: unique identifier for the company the conference’s host belongs to (can be used with company methods above)
     * **conference_id**: unique identifier for the conference (can be used with conference methods above)
     * **participant_id**: unique identifier for the participant
-    * **participant_role: **role of the participant, one of organizer, moderator, or participant
+    * **participant_role:** role of the participant, one of organizer, moderator, or participant
 
 
 ## 11.16 Leave Conference
 
 
 
-* **event: **leave_conference
+* **event:** leave_conference
 * **payload**
     * **host_id:** unique identifier for the conference’s host (can be used with host methods above)
     * **company_id**: unique identifier for the company the conference’s host belongs to (can be used with company methods above)
     * **conference_id**: unique identifier for the conference (can be used with conference methods above)
     * **participant_id**: unique identifier for the participant
-    * **participant_role: **role of the participant, one of organizer, moderator, or participant
+    * **participant_role:** role of the participant, one of organizer, moderator, or participant
     * **reason_for_leaving**: one of user_exit, user_dropped, host_kicked, host_kicked_blocked for each of the possible ways to leave a conference
 
 
@@ -3538,7 +3538,7 @@ Webhook events are sent as an HTTP post to the endpoint URL you specify. The req
 
 
 
-* **event: **dialout_status_change
+* **event:** dialout_status_change
 * **payload**
     * **host_id:** unique identifier for the conference’s host (can be used with host methods above)
     * **company_id**: unique identifier for the company the conference’s host belongs to (can be used with company methods above)
@@ -3562,12 +3562,12 @@ Webhook events are sent as an HTTP post to the endpoint URL you specify. The req
 
 
 
-* **event: **participant_role_changed
+* **event:** participant_role_changed
 * **payload**
     * **host_id:** unique identifier for the conference’s host (can be used with host methods above)
     * **conference_id**: unique identifier for the conference (can be used with conference methods above)
     * **participant_id**: unique identifier for the participant
-    * **participant_role: **role of the participant, one of organizer, moderator, or participant
+    * **participant_role:** role of the participant, one of organizer, moderator, or participant
 
 
 ## 11.19 Pre-recorded Stream Started
