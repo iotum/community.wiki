@@ -286,31 +286,13 @@ Once the library is configured calling the authorize method will direct the user
 
 The first step is to log the user into the conference service through the usual login method, this example is from Iotum:
 
+<img width="665" alt="image" src="https://github.com/iotum/community/assets/84786667/f651ff44-dffe-4e9f-a094-ac60eda187f8">
 
-
-<p id="gdcalert19" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image15.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert20">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image15.png "image_tooltip")
-
-
-
-
-<p id="gdcalert20" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image16.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert21">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image16.png "image_tooltip")
-
+<img width="657" alt="image" src="https://github.com/iotum/community/assets/84786667/29cf4fb6-0487-42c4-9631-921e80a36b1f">
 
 Once logged in the authorization screen will be displayed asking the user to Authorize access for the application.
 
-
-
-<p id="gdcalert21" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image17.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert22">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image17.png "image_tooltip")
-
+<img width="640" alt="image" src="https://github.com/iotum/community/assets/84786667/f19abe37-713a-4ebc-a327-e06b4f96a8f5">
 
 Clicking Authorize then redirects back to your application with the authorization code.
 
