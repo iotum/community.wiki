@@ -153,4 +153,260 @@ _Inspired by Google's implementation, this optional version is an adaptation fro
 - When we call the partner's authentication endpoint, Iotum Meetings will not know anything about the user’s identity, since they have no session with us yet. If the user has a valid session in the partner app, the partner will determine their identity by examining the session. In the typical OpenID-connect flow, the authentication request includes a client_id to help the provider make this determination.
 
 
+# 12.0 OAuth
+
+OAuth can be used with the Enterprise API so that an end user can authorize the application and a supplied token can be stored on the server for future use.
+
+Typically a library is used to handle the OAuth process which involves:
+
+
+
+1. Redirecting the user to the OAuth page
+2. Receiving the confirmation that the user has authorized the application with an authorization code
+3. Requesting the access token and refresh token from the service using the authorization code
+4. Requesting new access tokens from the service using the refresh token
+
+
+## 12.1 Data Required
+
+To configure the application within the  system there are 2 pieces of information needed:
+
+
+### 12.1.1 Service Name
+
+This is the name displayed on the authorization page and should relate to your service, for example the Google Calendar service is configured for  and shown as:
+
+
+
+<p id="gdcalert18" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image14.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert19">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
+
+
+![alt_text](images/image14.png "image_tooltip")
+
+
+In the above example the logo is set based on the domain being used and this will already be configured, the text is constructed based on:
+
+
+<table>
+  <tr>
+   <td>Allow Google Calendar access to your account?
+   </td>
+   <td>The 'Google Calendar' is the service name and this should be set to the relevant name for your service.
+   </td>
+  </tr>
+  <tr>
+   <td>Google Calendar will be able to read your  meeting details.
+   </td>
+   <td>The Google Calendar service name is as above and the  will be replaced with the name configured in the database for your service.
+   </td>
+  </tr>
+</table>
+
+
+
+### 12.1.2 Callback URL
+
+One or more callback URL must be supplied so that once the user has authorized the application they can be sent back to your application.
+
+The callback URL is sent along with the authorization request and must match the one stored exactly otherwise the authorization will be rejected.
+
+
+## 12.2 Supplied Data
+
+Iotum will configure the application with the details above and supply the UID / client_id and secret to be used with the service.
+
+
+## 12.3 Service URLs
+
+The OAuth service uses these URLs:
+
+(Note that the server name in each case is app. followed by the main domain of your partner conferencing application, and so may include an extra subdomain thus: app.meet.domain.com or app.portal.domain.com)
+
+
+<table>
+  <tr>
+   <td>Authorize
+   </td>
+   <td>https://app.domain.com/oauth/authorize
+   </td>
+  </tr>
+  <tr>
+   <td>Token
+   </td>
+   <td>https://app.domain.com/oauth/token
+   </td>
+  </tr>
+  <tr>
+   <td>Revoke
+   </td>
+   <td>https://app.domain.com/oauth/revoke
+   </td>
+  </tr>
+</table>
+
+
+
+## 12.4 Authorization Parameters
+
+Depending on the library being used different configuration may be required to set up the required parameters. The underlying request should contain the parameters:
+
+
+<table>
+  <tr>
+   <td>client_id
+   </td>
+   <td>UID supplied by Iotum to identify your configuration
+   </td>
+  </tr>
+  <tr>
+   <td>redirect_uri
+   </td>
+   <td>The callback URL that was supplied to Iotum and configured within the application
+   </td>
+  </tr>
+  <tr>
+   <td>response_type
+   </td>
+   <td>code
+   </td>
+  </tr>
+  <tr>
+   <td>scope
+   </td>
+   <td>read write (<strong><em>space</em></strong>-delimited list)
+   </td>
+  </tr>
+  <tr>
+   <td>state
+   </td>
+   <td>Optional parameter which will be returned if you need to maintain some state data.
+   </td>
+  </tr>
+</table>
+
+
+
+## 12.5 Logging In and Authorizing
+
+Once the library is configured calling the authorize method will direct the user to the oauth/authorize URL.
+
+The first step is to log the user into the conference service through the usual login method, this example is from Iotum:
+
+
+
+<p id="gdcalert19" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image15.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert20">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
+
+
+![alt_text](images/image15.png "image_tooltip")
+
+
+
+
+<p id="gdcalert20" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image16.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert21">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
+
+
+![alt_text](images/image16.png "image_tooltip")
+
+
+Once logged in the authorization screen will be displayed asking the user to Authorize access for the application.
+
+
+
+<p id="gdcalert21" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image17.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert22">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
+
+
+![alt_text](images/image17.png "image_tooltip")
+
+
+Clicking Authorize then redirects back to your application with the authorization code.
+
+The library can then request the access and refresh tokens and store locally for use with the Enterprise API.
+
+
+## 12.6 Supported Grant Types
+
+The OAuth service supports:
+
+
+### 12.6.1 Authorization Code Grant
+
+Used when a client can securely store the client secret for example when the client runs on a server.
+
+
+### 12.6.2 Implicit Grant
+
+Used when a client cannot securely store the client secret for example when the client runs in a browser.
+
+This flow returns the access token directly in the authorization response without the need to use the returned authorization code to request an access token.
+
+For this mechanism the secret is not used and should not be stored in the application.
+
+
+## 12.7 Using with the Enterprise API
+
+
+### 12.7.1 Bearer Header
+
+The Enterprise API accepts an auth_token parameter in the body of the request for normal authentication using user credentials to generate a short lived auth_token via an authenticate API request.
+
+To use the OAuth credentials the authenticate request is not needed and the application can make calls by including a Bearer Authorization header instead:
+
+
+```
+    Authorization: Bearer 09ba487fc3df...
+```
+
+
+The API detects the Bearer hearer parameter and retrieves the authorization associated with the token from the database and provides access to the resources for the specific user and level.
+
+
+### 12.7.2 Refresh Token
+
+The OAuth access tokens are short lived and the refresh token may be needed to generate a new access token, the library should handle this automatically.
+
+To get a new access token the library should make a call to the oauth/token URL with the same parameters as the original request to get an access token with the changes:
+
+
+    **grant_type**: refresh_token
+
+
+    **refresh_token**: The refresh token value received from the original authorization
+
+This will return a new access token.
+
+
+### 12.7.3 Invalid Token
+
+The application will need to allow for authorizations being revoked which make the stored token details invalid, this will result in a 401 Unauthorized response from the API. In this situation the end user will need to re-authorize the application.
+
+
+### 12.7.4 Example
+
+As a somewhat more specific example of using OAuth with the Partner APIs:
+
+
+
+1. The redirect_uri used in an initial OAuth with response_type=code gets redirected to with a code= querystring, the value of which can be used as follows:
+2. POST to https://app.domain.tld/oauth/token with the following parameters:
+* **code**: the code sent as a querystring to the redirect_uri in step 1
+* **redirect_uri**: the same redirect_uri as configured for the application
+* **client_id**: for your app, as previously shared with you, a string of digits and letters (and the same one used in your original OAuth request)
+* **client_secret**: for your app, as previously shared with you
+* **grant_type**: **authorization_code** (the string literal **authorization_code**)
+
+    You'll get back a hash in JSON. The value you want is **access_token**. Save this value and then:
+
+3. POST to https://app.domain.tld/enterprise_api/host/fetch, with no params or request body, but with the additional header: \
+**Authorization: Bearer _access token_**, i.e. if the access_token you get from step 2 is **abcde12345**, add the HTTP header **Authorization: Bearer abcde12345**.
+
+You'll get back a large JSON with many details of the host, as described above in **Section 6.2 Get Host Account Details**.
+
+
+### 12.7.5 Using OpenID Connect
+
+[Sign In Using OpenID Connect and Partner Authority](https://docs.google.com/document/d/e/2PACX-1vRzvLZF39RoupCr8Mos3nCiefj5q3thRN1hGEvA9cS4tWxYRbhlyUiC5ROJ25DluQK-Zscll94Fggxl/pub)
+
+**_Please contact us before using this feature to set up the integration and get details of additional request parameters._**
+
+
 
