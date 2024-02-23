@@ -342,11 +342,9 @@ The OAuth access tokens are short lived and the refresh token may be needed to g
 
 To get a new access token the library should make a call to the oauth/token URL with the same parameters as the original request to get an access token with the changes:
 
+**grant_type**: refresh_token
 
-    **grant_type**: refresh_token
-
-
-    **refresh_token**: The refresh token value received from the original authorization
+**refresh_token**: The refresh token value received from the original authorization
 
 This will return a new access token.
 
@@ -380,7 +378,7 @@ You'll get back a large JSON with many details of the host, as described above i
 
 ### 12.7.5 Using OpenID Connect
 
-[Sign In Using OpenID Connect and Partner Authority](https://docs.google.com/document/d/e/2PACX-1vRzvLZF39RoupCr8Mos3nCiefj5q3thRN1hGEvA9cS4tWxYRbhlyUiC5ROJ25DluQK-Zscll94Fggxl/pub)
+[Sign In Using OpenID Connect and Partner Authority](https://github.com/iotum/community/wiki/Single-Sign-On#open-id-connect-protocol)
 
 **_Please contact us before using this feature to set up the integration and get details of additional request parameters._**
 
