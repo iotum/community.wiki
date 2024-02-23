@@ -50,7 +50,7 @@ Request body (application/json):
 
 See SSO usage with the JS SDK on our Github wiki for Meeting Widgets, Dashboard Widgets like TeamChat, Contacts, Drive or our LiveStreaming widget:
 
-    [https://github.com/iotum/callbridge-js/blob/main/wiki/README.md#widgetoptions](https://github.com/iotum/callbridge-js/blob/main/wiki/README.md#widgetoptions)
+[https://github.com/iotum/callbridge-js/blob/main/wiki/README.md#widgetoptions](https://github.com/iotum/callbridge-js/blob/main/wiki/README.md#widgetoptions)
 
 Please contact us before using this feature so that we can set up our response headers to properly authorize your host domains. To SSO through an iframe, use the /auth endpoint as the src attribute of the iframe.
 
