@@ -31,6 +31,10 @@ Most importantly Firefox and Safari have not fully implemented the VP9 video cod
 
 Does this mean the Iotum platform doesn’t work well in Safari and Firefox? Absolutely not! The majority of meetings in Safari and Firefox will have a very good experience.  We always leave the option for meeting participants to join via their browser.  
 
+
+***
+
+
 ### Mobile Apps Deep Linking
 Iotum has built an easy to use experience for users to install and join meetings using your branded mobile app.
 
@@ -44,6 +48,10 @@ If your use case doesn’t work well with native mobile apps, do not worry. Iotu
 
 
 Download the full sized diagram here: [Full Diagram](https://www.google.com/url?q=https://docs.google.com/drawings/d/e/2PACX-1vSEkpwQXNT9fIB4BgLuQACfpArBgsyQ5iAE-zqG81Xd7jXckGomp34os1A2I2lQfGDXaZ3-PPU2pQRC/pub?w%3D544%26h%3D573&sa=D&source=editors&ust=1708702935138186&usg=AOvVaw2DFPDPlNHAVd5SeYZrUcdQ)
+
+
+***
+
 
 ### Desktop App Deep Linking
 Iotum has built an easy to use experience for users to install and join meetings using your branded desktop application.  There are three options you can choose when mapping out your user experience.
