@@ -2633,7 +2633,7 @@ Refer to the Schedule Conference response for details of other fields, except:
     * **start_time**
     * **end_time**
     * **type:** ‘audio’ or ‘video’
-    * **publishing_state: **‘processing’ or ‘published’. ‘processing’ indicates that the recording is still undergoing final post-processing (the conference has likely just ended). Repeat the fetch in a few minutes.
+    * **publishing_state:** ‘processing’ or ‘published’. ‘processing’ indicates that the recording is still undergoing final post-processing (the conference has likely just ended). Repeat the fetch in a few minutes.
     * **download_link:** a link directly to the mp3 of an audio recording, or mp4 of a video recording (once the publishing state is ‘published’)
 
 
@@ -2708,7 +2708,7 @@ Response body (application/json):
 
 
 
-* **output: **if specified as "detail", the calls will be returned with additional details. See **6.7 Host Conferences**
+* **output:** if specified as "detail", the calls will be returned with additional details. See **6.7 Host Conferences**
 
 **Response:**
 
@@ -2853,7 +2853,7 @@ moderators: [
 
 
 
-* **participants: **array of contact structures (see 7.2 for details of fields) for participants in the conference
+* **participants:** array of contact structures (see 7.2 for details of fields) for participants in the conference
 * **moderators:** array of contact structures (see 7.2 for details of fields) for moderators in the conference
 
 
@@ -2933,67 +2933,42 @@ The implementation supports a subset of the iCalendar RRULE options which are de
 
 Available fields are:
 
+**FREQ**: DAILY, WEEKLY or MONTHLY
 
-    **FREQ**: DAILY, WEEKLY or MONTHLY
+**INTERVAL**: Interval between days, weeks or months.
 
+**UNTIL**: End date for the recurring schedule, note this should just be date and will include the date in the schedule.
 
-    **INTERVAL**: Interval between days, weeks or months.
+**COUNT**: Number of occurrences
 
+**BYDAY**: For weekly this is MO, TU, WE, TH, FR, SA, SU, multiple days are supported. For Monthly this is the same set of days but prefixed by the week, so 2WE is the 2nd Wednesday.
 
-    **UNTIL**: End date for the recurring schedule, note this should just be date and will include the date in the schedule.
+**BYMONTHDAY**: Only applicable to monthly and specifies the day of the month, note negative numbers can be used to indicate the reference is from the end of the month rather than the start.
 
-
-    **COUNT**: Number of occurrences
-
-
-    **BYDAY**: For weekly this is MO, TU, WE, TH, FR, SA, SU, multiple days are supported. For Monthly this is the same set of days but prefixed by the week, so 2WE is the 2nd Wednesday.
-
-
-    **BYMONTHDAY**: Only applicable to monthly and specifies the day of the month, note negative numbers can be used to indicate the reference is from the end of the month rather than the start.
 
 Example rules are:
 
 
-    **Daily every other day**
+**Daily every other day**
+FREQ=DAILY;INTERVAL=2
 
+**Daily until specific date**
+FREQ=DAILY;UNTIL=20211231
 
-    FREQ=DAILY;INTERVAL=2
+**Weekly on Monday and Wednesday**
+FREQ=WEEKLY;COUNT=10;BYDAY=MO,WE
 
+**Monthly, second Wednesday of the month, every other month**
+FREQ=MONTHLY;COUNT=10;INTERVAL=2;BYDAY=2WE
 
-    **Daily until specific date**
+**Monthly, last Friday of the month,every month**
+FREQ=MONTHLY;COUNT=10;INTERVAL=1;BYDAY=-1FR
 
+**Monthly, 10th day of the month**
+FREQ=MONTHLY;COUNT=10;INTERVAL=1;BYMONTHDAY=10
 
-    FREQ=DAILY;UNTIL=20211231
-
-
-    **Weekly on Monday and Wednesday**
-
-
-    FREQ=WEEKLY;COUNT=10;BYDAY=MO,WE
-
-
-    **Monthly, second Wednesday of the month, every other month**
-
-
-    FREQ=MONTHLY;COUNT=10;INTERVAL=2;BYDAY=2WE
-
-
-    **Monthly, last Friday of the month,every month**
-
-
-    FREQ=MONTHLY;COUNT=10;INTERVAL=1;BYDAY=-1FR
-
-
-    **Monthly, 10th day of the month**
-
-
-    FREQ=MONTHLY;COUNT=10;INTERVAL=1;BYMONTHDAY=10
-
-
-    **Monthly on the third-to-the-last day of the month, forever:**
-
-
-    FREQ=MONTHLY;BYMONTHDAY=-3
+**Monthly on the third-to-the-last day of the month, forever:**
+FREQ=MONTHLY;BYMONTHDAY=-3
 
 **Request and Response**
 
