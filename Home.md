@@ -63,5 +63,6 @@ Inside our AWS implementation are services to cover:
 
 ## Key Entities and Data Structure
 
-<img width="793" alt="image" src="https://github.com/iotum/community/assets/84786667/aee6ce6b-374f-424d-a276-95dc0974160b">
+<img width="704" alt="image" src="https://github.com/iotum/community/assets/84786667/1a85c86a-0e23-4383-9153-8cf5f15f8960">
+
 
