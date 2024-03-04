@@ -9,6 +9,7 @@
    - [Chat Widgets](https://github.com/iotum/community/wiki/Embeddable-Widget-Guides#921-team-chat-widget)
    - [Streaming Widgets](https://github.com/iotum/community/wiki/Embeddable-Widget-Guides#93-embedding-the-live-streaming-widget)
 - [Embeddable Widget SDK](https://github.com/iotum/callbridge-js)
+- [Sample Apps](https://github.com/iotum/community#:~:text=https%3A//github.com/iotum/iotum%2Dsamples)
 - [REST APIs](https://github.com/iotum/community/wiki/REST-APIs)
 - [Webhooks](https://github.com/iotum/community/wiki/Webhooks)
 - [Single Sign On](https://github.com/iotum/community/wiki/Single-Sign-On) 
