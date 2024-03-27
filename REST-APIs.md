@@ -291,8 +291,7 @@ POST "/enterprise_api/subscription/fetch_products"
 
 Request body (application/json):
 {
-              "auth_token": "dd6d5d51-9ea5-4c4c-82c8-677267aece98",
-              "company_id": 5
+              "auth_token": "dd6d5d51-9ea5-4c4c-82c8-677267aece98"
 }
 
 Response body (application/json):
