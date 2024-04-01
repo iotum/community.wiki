@@ -1080,7 +1080,7 @@ The detail output provides comprehensive data on the conference and the returned
 * **Live_wall_posts**: List of comments made during the conference
 * **Uploaded_documents**: List of uploaded documents
 * **Recordings**: List of recordings
-
+* **Where there are more than ten (10) records**: `page` - A cursor for pagination across multiple pages of results. Don’t include this parameter on the first call. Use the `next_page` value returned in a previous response to request subsequent results.
 
 ## 6.8 Host CDRs
 
@@ -2712,6 +2712,8 @@ Response body (application/json):
 **Response:**
 
 A list of scheduled conferences, refer to the Schedule Conference response for field details, and to the previous section, fetch, for details specifically about **recordings**.
+
+Where there are more than ten (10) records: `page` - A cursor for pagination across multiple pages of results. Don’t include this parameter on the first call. Use the `next_page` value returned in a previous response to request subsequent results.
 
 
 ## 8.6 Cancel Conference
