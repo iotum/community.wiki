@@ -110,7 +110,9 @@ Request body (application/json):
 {
               "auth_token": "dd6d5d51-9ea5-4c4c-82c8-677267aece98",
                "subdomain": "joe",
-                    "name": "The Joe Company"
+                    "name": "The Joe Company",
+              "partner_id": "QA-123"
+
 }
 
 Response body (application/json):
@@ -225,6 +227,7 @@ _           _
 * **name**: The name of the company as it should be displayed for billing purposes
 * **host_count**: Current number of hosts
 * **hosts**: Array of host_id (q.v. in the Hosts section below), hosts in this company
+* **partner_id**: An ID for internal reporting that is set via API during account creation
 
 
 ## 4.4 Get All Companies
