@@ -127,7 +127,7 @@ Response body (application/json):
 
 * **subdomain**: Every company has a subdomain that is used in their meeting urls, i.e iotum.callbridge.com.  The subdomain must be unique within the scope of each reseller domain.
 * **name**:  The name of the company as it should be displayed for billing purposes
-* **partner_id**: _(Optional)_ An ID for internal reporting that is set via API during account creation
+* **partner_id**: _(Optional)_ An ID for internal reporting that is not visible in the UI
 
 **Response:**
 
