@@ -696,6 +696,7 @@ Response body (application/json):
             * **plan_slug:** the slug of the plan to assign the host to.
             * **add_on_slugs:** an array of product slugs of add-ons to assign the host to.
 * **disable_emails:** Optional. Specifies which emails are enabled or disabled for the host, options are conference_invitations, conference_reminders, conference_summaries, transcription_summaries and these are set to true to disable and false to enable.
+* **public_username:** Optional. Used to link user accounts on another platform (in addition to the `partner_id`)
 
 **Response:**
 
@@ -717,6 +718,7 @@ Response body (application/json):
 * **subscription_ids**: An array of integers identifying the plan/add-on subscriptions that the host is currently assigned to.
 * **sip_uri**: If the host is subscribed to the SIP Gateway feature, this sip URI can be used by SIP endpoints such as those from Cisco and Polycom to connect to the host’s meetings; null otherwise. Contact us to enable SIP Gateway.
 * **disable_emails**: Shows the email settings for the host.
+* **public_username:** Optional. Used to link user accounts on another platform (in addition to the `partner_id`)
 
 
 ## 6.2 Get Host Account Details
@@ -807,6 +809,7 @@ Response body (application/json):
 * **sip_uri**: If the host is subscribed to the SIP Gateway feature, this sip URI can be used by SIP endpoints such as those from Cisco and Polycom to connect to the host’s meetings; null otherwise. Contact us to enable SIP Gateway.
 * **openid_sub**: The OpenID subject identifier used for OAuth logins using your system rather than our login infrastructure. **_Do not use this feature without contacting us._**
 * **disable_emails**: Shows the email settings for the host.
+* **public_username:** Optional. Used to link user accounts on another platform (in addition to the `partner_id`)
 
 
 ## 6.3 Edit Host Account
@@ -913,6 +916,7 @@ Response body (application/json):
             * **plan_slug:** the slug of the plan to assign the host to.
             * **add_on_slugs:** an array of product slugs of add-ons to assign the host to.
 * **disable_emails:** Optional. Specifies which emails are enabled or disabled for the host, options are conference_invitations, conference_reminders, conference_summaries, transcription_summaries and these are set to true to disable and false to enable.
+* **public_username:** Optional. Used to link user accounts on another platform (in addition to the `partner_id`)
 
 **Response:**
 
@@ -933,6 +937,7 @@ Response body (application/json):
 * **sip_uri**: If the host is subscribed to the SIP Gateway feature, this sip URI can be used by SIP endpoints such as those from Cisco and Polycom to connect to the host’s meetings; null otherwise. Contact us to enable SIP Gateway.
 * **openid_sub**: The OpenID subject identifier used for OAuth logins using your system rather than our login infrastructure. **_Do not use this feature without contacting us._**
 * **disable_emails**: Shows the email settings for the host.
+* **public_username:** Optional. Used to link user accounts on another platform (in addition to the `partner_id`)
 
 
 ## 6.4 Delete Host Account
