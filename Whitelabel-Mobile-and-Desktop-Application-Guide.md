@@ -81,7 +81,7 @@ Digicert usually gives you links to download and install these, as part of their
 
 4. Open Visual Studio, go to Tools -> Command Line -> Command Prompt to open a visual studio command prompt:
 
-![Desktop Apps](SCREENSHOTS/VisualStudioCommandPrompt.png)
+![image](https://github.com/iotum/community/assets/84786667/b348c0da-90b9-4582-8398-9d2ca5e8170e)
 
 5. Plugin the USB hardware token into your computer.
 
@@ -98,9 +98,10 @@ NOTES:
 
 This will bring up Safenet Authentication Client and ask for the token's password (if needed), enter this then click ok.
 
-![Desktop Apps](SCREENSHOTS/UsingSigntool.png)  
+![image](https://github.com/iotum/community/assets/84786667/16e390e5-fdb7-4bd3-a920-104fd5fb8d5b)
 
-![Desktop Apps](SCREENSHOTS/SigningComplete.png)
+![image](https://github.com/iotum/community/assets/84786667/154fb80e-7557-459c-af7a-93c35e90fdb4)
+
 
 The file has now been signed. The partner should return the signed setup .exe file to iotum.
 A developer from iotum will the complete the publishing process, uploading the file to AWS S3, replacing the unsigned file of the same name.
