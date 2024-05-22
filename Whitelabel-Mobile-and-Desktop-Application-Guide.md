@@ -67,7 +67,7 @@ Iotum has built an easy to use experience for users to install and join meetings
 <img width="844" alt="image" src="https://github.com/iotum/community/assets/84786667/86635e14-366b-4520-8d92-53d3dd2d53b6">
 
 
-## How to Sign A Windows App
+## How to Sign A Windows Desktop App
 
 1.  Install the necessary software from your Certificate Authority (CA), for digicert this is:
 - Safenet Authentication Client, by Thales
