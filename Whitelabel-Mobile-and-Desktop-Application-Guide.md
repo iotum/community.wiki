@@ -65,3 +65,42 @@ Iotum has built an easy to use experience for users to install and join meetings
 
 **3. Always join in the browser**
 <img width="844" alt="image" src="https://github.com/iotum/community/assets/84786667/86635e14-366b-4520-8d92-53d3dd2d53b6">
+
+
+## How to Sign A Windows App
+
+1.  Install the necessary software from your Certificate Authority (CA), for digicert this is:
+- Safenet Authentication Client, by Thales
+- Digicert's Certificate Installer
+
+Digicert usually gives you links to download and install these, as part of their instructions to setup / install the cert.
+
+2. Install Visual Studio (any version, community edition is free)
+
+3. Using Visual Studio, open any project or a new blank project, and from there install the latest windows sdk (this will give you access to signtool.exe used next). Tools -> Get tools & features -> Search for "windows sdk"
+
+4. Open Visual Studio, go to Tools -> Command Line -> Command Prompt to open a visual studio command prompt:
+
+![Desktop Apps](SCREENSHOTS/VisualStudioCommandPrompt.png)
+
+5. Plugin the USB hardware token into your computer.
+
+6. Download a copy of the un-signed windows app, leave it in your downloads folder.
+
+7. Run the following command in the visual studio command prompt:
+
+```bash
+ signtool sign /fd sha256 /t http://timestamp.digicert.com /a "%userprofile%\Downloads\Callbridge-7.0.1+Setup.exe"
+```
+NOTES:
+  - if your cert supports the SHA-1 file digest algorithm you may want to use that instead of sha256. (change to: /fd sha1).
+  - replace the filename above with actual file name of the file in your downloads folder
+
+This will bring up Safenet Authentication Client and ask for the token's password (if needed), enter this then click ok.
+
+![Desktop Apps](SCREENSHOTS/UsingSigntool.png)  
+
+![Desktop Apps](SCREENSHOTS/SigningComplete.png)
+
+The file has now been signed. The partner should return the signed setup .exe file to iotum.
+A developer from iotum will the complete the publishing process, uploading the file to AWS S3, replacing the unsigned file of the same name.
