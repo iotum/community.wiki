@@ -1425,7 +1425,7 @@ Response body (application/json):
 
 * **host_id**: The id of the host whose Contact you want to fetch.
 **OR**
-* **company_id**: The id of the company whose Contact you want to fetch. (Required when the API consumer is a Reseller Admin; ignored when a Company Admin: contact will be created in Company Admin’s own company)
+* **company_id**: The id of the company whose Contact you want to fetch. (Required when the API consumer is a Reseller Admin; ignored when a Company Admin: contact will be fetched from Company Admin’s own company)
 * **contact_id**: Unique identifier of the contact 
 
 **Response:**
@@ -1495,7 +1495,7 @@ Response body (application/json):
 
 * **host_id**: The id of the host whose Contacts you want to fetch.
 **OR**
-* **company_id**: The id of the company whose Contacts you want to fetch. (Required when the API consumer is a Reseller Admin; ignored when a Company Admin: contact will be created in Company Admin’s own company)
+* **company_id**: The id of the company whose Contacts you want to fetch. (Required when the API consumer is a Reseller Admin; ignored when a Company Admin: contacts will be fetched from Company Admin’s own company)
 
 **Response:**
 
@@ -1559,7 +1559,7 @@ Response body (application/json):
 
 * **host_id**: The id of the host whose Contact you want to update.
 **OR**
-* **company_id**: The id of the company whose Contact you want to update. (Required when the API consumer is a Reseller Admin; ignored when a Company Admin: contact will be created in Company Admin’s own company)
+* **company_id**: The id of the company whose Contact you want to update. (Required when the API consumer is a Reseller Admin; ignored when a Company Admin: contact will be updated in Company Admin’s own company)
 * **contact_id**: unique id of the contact
 * **name**: Contact Name
 * **email**: Contact Email
@@ -1604,7 +1604,7 @@ Request body (application/json):
 
 * **host_id**: The id of the host whose Contact you want to delete.
 **OR**
-* **company_id**: The id of the company whose Contact you want to delete. (Required when the API consumer is a Reseller Admin; ignored when a Company Admin: contact will be created in Company Admin’s own company)
+* **company_id**: The id of the company whose Contact you want to delete. (Required when the API consumer is a Reseller Admin; ignored when a Company Admin: contact will be deleted from Company Admin’s own company)
 * **contact_id**: unique id of the contact
 
 
