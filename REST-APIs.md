@@ -1286,8 +1286,10 @@ Contacts can be added to scheduled conferences.
 
 ResellerAdmin/CompanyAdmin
 
-Create contacts for a Host. This function allows the creation of multiple contacts at the same time.
-
+Create contacts for a Host or a Company. This function allows the creation of multiple contacts at the same time.
+Creating contacts for a Host makes the contacts available in the scheduling user interface to that Host only.
+Creating contacts for a Company makes the contacts available in the scheduling user interface to all Hosts in that company.
+The examples in this section all show `host_id` in the requests; as described in the notes that follow each example request/response, `company_id` may be substituted to instead work with Company-level hosts (and can be omitted, if using Company Admin credentials, to work with one's own Company's Company-level contacts).
 
 ```
 POST "/enterprise_api/contact/create"
@@ -1350,7 +1352,9 @@ Response body (application/json):
 
 
 
-* **host_id**: The id of the host you wish to add the Contacts to. (Required when the API consumer is a Reseller Admin; ignored when a Company Admin: host will be created in Company Admin’s own company)
+* **host_id**: The id of the host you wish to add the Contacts to.
+**OR**
+* **company_id**: The id of the company you wish to add the Contacts to. (Required when the API consumer is a Reseller Admin; ignored when a Company Admin: contact will be created in Company Admin’s own company)
 
 A list of contacts is supplied:
 
@@ -1419,7 +1423,9 @@ Response body (application/json):
 
 
 
-* **host_id**: Unique identifier of the host
+* **host_id**: The id of the host whose Contact you want to fetch.
+**OR**
+* **company_id**: The id of the company whose Contact you want to fetch. (Required when the API consumer is a Reseller Admin; ignored when a Company Admin: contact will be created in Company Admin’s own company)
 * **contact_id**: Unique identifier of the contact 
 
 **Response:**
@@ -1487,7 +1493,9 @@ Response body (application/json):
 
 
 
-* **host_id**: Unique identifier of the host
+* **host_id**: The id of the host whose Contacts you want to fetch.
+**OR**
+* **company_id**: The id of the company whose Contacts you want to fetch. (Required when the API consumer is a Reseller Admin; ignored when a Company Admin: contact will be created in Company Admin’s own company)
 
 **Response:**
 
@@ -1549,7 +1557,9 @@ Response body (application/json):
 
 
 
-* **host_id**: unique identifier of the host
+* **host_id**: The id of the host whose Contact you want to update.
+**OR**
+* **company_id**: The id of the company whose Contact you want to update. (Required when the API consumer is a Reseller Admin; ignored when a Company Admin: contact will be created in Company Admin’s own company)
 * **contact_id**: unique id of the contact
 * **name**: Contact Name
 * **email**: Contact Email
@@ -1592,7 +1602,9 @@ Request body (application/json):
 
 
 
-* **host_id**: unique identifier of the host
+* **host_id**: The id of the host whose Contact you want to delete.
+**OR**
+* **company_id**: The id of the company whose Contact you want to delete. (Required when the API consumer is a Reseller Admin; ignored when a Company Admin: contact will be created in Company Admin’s own company)
 * **contact_id**: unique id of the contact
 
 
