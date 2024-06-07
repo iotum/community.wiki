@@ -16,13 +16,19 @@ Response HTTP status code will indicate the overall status of the request:
 
 
 
-* 200 - the request succeeded
-* 401 - for Authenticate, that the supplied credentials are invalid; for other methods, that the auth_token parameter is missing, or that the associated session has expired (use Authenticate to get a new auth_token)
-* 403 - attempting to act on objects beyond the scope of one’s role (Reseller Admin beyond the current Reseller, Company Admin beyond the current Company)
+* 2xx - the request succeeded
+* 401 - authentication failed
+  - for Authenticate api: the supplied credentials are invalid
+  - for other methods:
+    - `Missing auth_token` or `Invalid token` - the `auth_token` parameter is missing or invalid.
+    - `Session expired` - associated session has expired. please use Authenticate to get a new auth_token.
+* 403 - attempting to act on objects beyond the scope of one’s role
+  - Reseller Admin beyond the current Reseller
+  - Company Admin beyond the current Company
 * 404 - update, delete, and similar methods attempted where the indicated object does not exist
 * 500 - internal server error
 
-Response mime-type will be application/json, the body being a JSON-serialized dictionary including, besides the values listed under Response at each method, a ‘message’ with details of any errors.
+Response mime-type will be `application/json`, the body being a JSON-serialized dictionary including, besides the values listed under Response at each method, a ‘message’ with details of any errors.
 
 
 ## 1.3 Roles
