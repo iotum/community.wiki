@@ -92,7 +92,7 @@ Response body (application/json):
 
 
 
-* **auth_token**: The token to be included with all subsequent requests, as described in the General section above. An auth_token expires five minutes after its last successful use in any of the methods below (i.e. it is ‘touched’ on each use).
+* **auth_token**: The token to be included with all subsequent requests, as described in the General section above. An `auth_token` expires 60 minutes after its last successful use in any of the methods below (i.e. it is ‘touched’ on each use).  Please refer to [section 1.2](#12-response-methodformat) for guidance.
 
 
 # 4.0 Companies
