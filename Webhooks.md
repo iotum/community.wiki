@@ -10,8 +10,13 @@ We can POST, to a url of your choice, details of certain events related to confe
 
 ## 11.1 Generalities
 
-Webhook events are sent as an HTTP post to the endpoint URL you specify. The request type is JSON and it has two keys:
+Webhook events are sent as an HTTP post to the endpoint URL you specify.
 
+The requests are sent using [HTTP POST](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/POST), with body type of `JSON`.
+
+The header contains the `x-signing-token` (accessible from the Developers section in Admin UI) as a way to validate the requests are indeed coming from us.
+
+The body contains two keys:
 
 
 * **event:** string, the type of event, _conference_start, conference_end_, etc. See values in the individual sections below
@@ -19,13 +24,20 @@ Webhook events are sent as an HTTP post to the endpoint URL you specify. The req
 
 ```
 POST
-Request body (application/json):
+
+Request header:
+content-type: application/json
+x-signing-token: ...token...
+
+Request body:
 {
   "event": "conference_end",
   "payload": "{\"conference_id\":1258835,\"host_id\":61803}",
   "timestamp": "2022-08-24T20:56:55.000Z"`
 }
 ```
+
+
 
 
 ## 11.2 Conference Start
