@@ -55,7 +55,13 @@ A Reseller has the following attributes:
 
 # 3.0 Authentication
 
-Before calling other methods, API consumers must authenticate. The credentials will be those of a host created from the Admin UI at at least the Company Admin level. (It can coincide with a real host, but typically resellers will create a dedicated ‘host’ for API use.)
+Before calling other methods, API consumers must authenticate using an active "API Token".
+
+- "API Tokens" can be managed in the "Developers" section of the Admin UI, accessible by reseller admins or company admins.
+- You may have multiple active "API Tokens" at the same time. This allows the controlled access by different systems or personnels, as well as token rotation.
+- The "API token" is linked to the account accessing the Admin UI. The account can coincide with a real host, but typically resellers will create a dedicated ‘host’ for API use.
+
+**NOTE**: Using account credentials for authentication has been deprecated. Please migrate to "API Token".
 
 Also see [12. OAuth](#12-0-oauth-114) for details on using OAuth with the API.
 
@@ -70,13 +76,12 @@ POST "/enterprise_api/authenticate"
 
 Request body (application/json):
 {
-                     "email": "api@partner.tld",
-                  "password": "Sup3rSecret!"
+    "api_token": "...api token..."
 }
 
 Response body (application/json):
 {
-                "auth_token": "dd6d5d51-9ea5-4c4c-82c8-677267aece98"
+    "auth_token": "dd6d5d51-9ea5-4c4c-82c8-677267aece98"
 }
 ```
 
@@ -85,8 +90,7 @@ Response body (application/json):
 
 
 
-* **email**: the email of a host in that company that has the ResellerAdmin or CompanyAdmin role 
-* **password**: password for the said host
+* **api_token**: an active API Token from the Admin UI
 
 **Response:**
 
