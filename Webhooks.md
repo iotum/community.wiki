@@ -16,11 +16,12 @@ The requests are sent using [HTTP POST](https://developer.mozilla.org/en-US/docs
 
 The header contains the `x-signing-token` (accessible from the Developers section in Admin UI) as a way to validate the requests are indeed coming from us.
 
-The body contains two keys:
+The body contains 3 keys:
 
 
 * **event:** string, the type of event, _conference_start, conference_end_, etc. See values in the individual sections below
 * **payload:** string, _escaped and serialized JSON_ representing details of about the event, which depend on the type, see below.
+* **timestamp** string, the timestamp of the event in ISO 8601 format.
 
 ```
 POST
