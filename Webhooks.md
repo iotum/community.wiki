@@ -10,9 +10,7 @@ We can POST, to a url of your choice, details of certain events related to confe
 
 ## 11.1 Generalities
 
-Webhook events are sent as an HTTP post to the endpoint URL you specify.
-
-The requests are sent using [HTTP POST](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/POST), with body type of `JSON`.
+Webhook events are sent using [HTTP POST](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/POST), with body type of `JSON`.
 
 The header contains the `x-signing-token` (accessible from the Developers section in Admin UI) as a way to validate the requests are indeed coming from us.
 
