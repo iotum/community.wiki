@@ -306,6 +306,7 @@ POST "/enterprise_api/subscription/fetch_products"
 Request body (application/json):
 {
               "auth_token": "dd6d5d51-9ea5-4c4c-82c8-677267aece98"
+              "include_description": true
 }
 
 Response body (application/json):
@@ -313,17 +314,20 @@ Response body (application/json):
   {
               "slug": "small_plan",
               "name": "Small Conference Plan",
-              "plan": true
+              "plan": true,
+              "description": "Description of the Small Conference Plan"
   },
   {
               "slug": "large_plan",
               "name": "Large Conference Plan",
-              "plan": true
+              "plan": true,
+              "description": "Description of the Large Conference Plan"
   },
   {
               "slug": "recording",
               "name": "Recording Add-On",
-              "plan": false
+              "plan": false,
+              "description": "Description of the Recording Add-On"
   },
 ]
 ```
@@ -336,6 +340,7 @@ Response body (application/json):
 * **slug:** an alphabetic unique identifier for the product
 * **name:** a human-readable name of the product
 * **plan:** boolean, whether the product is a plan [true] or an add-on [false]
+* **description:** a human-readable description of the product
 
 
 ## 5.2 Create Subscription
