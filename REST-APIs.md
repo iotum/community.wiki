@@ -1992,7 +1992,8 @@ Response body (application/json): \
     If omitted will default to conversation.
 
 * **participants**: List of contact IDs to be included as participants.
-* **participant_emails:** Alternatively participants can be listed via emails with moderators specified. If a participant’s emails is not on the host’s contact list, it will be added.
+  * **participant_emails:** Alternatively participants can be listed via emails with moderators specified. If a participant’s emails is not on the host’s contact list, it will be added.
+  * **participant_hosts:** The host_id of other hosts in the same company can also be used with moderators specified.
 * **broadcast_stream_url:** _Optional._ The url to a MP4 video file that will automatically stream to the webinar and streaming pages at the exact start time of the conference. The URL must be publicly accessible during the scheduled time.
 
 **Response:**
