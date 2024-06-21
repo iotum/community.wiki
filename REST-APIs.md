@@ -53,6 +53,37 @@ A Reseller has the following attributes:
 * **domain**: abc-conferencing.com for example
 
 
+## 2.1 Fetch child domains
+
+ResellerAdmin
+
+
+```
+POST "/enterprise_api/domain/descendants"
+
+Request body (application/json):
+{
+    "auth_token": "dd6d5d51-9ea5-4c4c-82c8-677267aece98"
+}
+
+Response body (application/json):
+{
+    "id": 3,
+    "domain": "website.com",
+    "display_name": "Video Meetings R Us",
+    "descendants: []
+}
+```
+
+
+**Response:**
+
+* **id**: The id of the child domain (sub-reseller)
+* **domain**: The domain of the child domain
+* **display_name**: The publicly displayed name of the child domain
+* **descendants**: Child domains of the child domain (sub-sub-resellers)
+
+
 # 3.0 Authentication
 
 Before calling other methods, API consumers must authenticate using an active "API Token".
