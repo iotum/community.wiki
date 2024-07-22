@@ -653,7 +653,6 @@ Request body (application/json):
                  "password": "SoSecret5!",
          "no_welcome_email": true,
                      "role": "HOST",
-               "openid_sub": "23081912eca",
          "subscription_ids": [102, 104],
             "moderator_pin": 9876543,
               "access_code": 1234567,
