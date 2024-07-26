@@ -745,7 +745,7 @@ Response body (application/json):
             * **add_on_slugs:** an array of product slugs of add-ons to assign the host to.
 * **disable_emails:** Optional. Specifies which emails are enabled or disabled for the host, options are conference_invitations, conference_reminders, conference_summaries, transcription_summaries and these are set to true to disable and false to enable.
 * **public_username:** Optional. Used to link user accounts on another platform (in addition to the `partner_id`)
-* **time_display:** Optional. Used to specify display of times and dates within the conferencing application. A sub-hash with the following keys:
+* **time_format:** Optional. Used to specify display of times and dates within the conferencing application. A sub-hash with the following keys:
     * **time_24hr:** Whether times are displayed as 24-hour. Default false (display times as 12-hour with AM/PM)
 * **no_login:** Optional. If `true`, disables login via username (email)/password in the web UI (but login via [SSO](https://github.com/iotum/community/wiki/Single-Sign-On) will still be allowed). This also implies `no_welcome_email` and ignores any password in the parameters. **The principal advantage of this is that multiple hosts with the same email may be created if each is `no_login: true` since it removes the authentication credential second purpose of the email.**
 
@@ -770,7 +770,7 @@ Response body (application/json):
 * **sip_uri**: If the host is subscribed to the SIP Gateway feature, this sip URI can be used by SIP endpoints such as those from Cisco and Polycom to connect to the host’s meetings; null otherwise. Contact us to enable SIP Gateway.
 * **disable_emails**: Shows the email settings for the host.
 * **public_username:** Optional. Used to link user accounts on another platform (in addition to the `partner_id`)
-* **time_display:** Optional. Used to specify display of times and dates within the conferencing application. A sub-hash with the following keys:
+* **time_format:** Optional. Used to specify display of times and dates within the conferencing application. A sub-hash with the following keys:
     * **time_24hr:** Whether times are displayed as 24-hour. Default false (display times as 12-hour with AM/PM)
 
 
@@ -864,7 +864,7 @@ Response body (application/json):
 * **openid_sub**: The OpenID subject identifier used for OAuth logins using your system rather than our login infrastructure. **_Do not use this feature without contacting us._**
 * **disable_emails**: Shows the email settings for the host.
 * **public_username:** Optional. Used to link user accounts on another platform (in addition to the `partner_id`)
-* **time_display:** Optional. Used to specify display of times and dates within the conferencing application. A sub-hash with the following keys:
+* **time_format:** Optional. Used to specify display of times and dates within the conferencing application. A sub-hash with the following keys:
     * **time_24hr:** Whether times are displayed as 24-hour. Default false (display times as 12-hour with AM/PM)
 
 
@@ -975,7 +975,7 @@ Response body (application/json):
             * **add_on_slugs:** an array of product slugs of add-ons to assign the host to.
 * **disable_emails:** Optional. Specifies which emails are enabled or disabled for the host, options are conference_invitations, conference_reminders, conference_summaries, transcription_summaries and these are set to true to disable and false to enable.
 * **public_username:** Optional. Used to link user accounts on another platform (in addition to the `partner_id`)
-* **time_display:** Optional. Used to specify display of times and dates within the conferencing application. A sub-hash with the following keys:
+* **time_format:** Optional. Used to specify display of times and dates within the conferencing application. A sub-hash with the following keys:
     * **time_24hr:** Whether times are displayed as 24-hour. Default false (display times as 12-hour with AM/PM)
 
 **Response:**
@@ -998,7 +998,7 @@ Response body (application/json):
 * **openid_sub**: The OpenID subject identifier used for OAuth logins using your system rather than our login infrastructure. **_Do not use this feature without contacting us._**
 * **disable_emails**: Shows the email settings for the host.
 * **public_username:** Optional. Used to link user accounts on another platform (in addition to the `partner_id`)
-* **time_display:** Optional. Used to specify display of times and dates within the conferencing application. A sub-hash with the following keys:
+* **time_format:** Optional. Used to specify display of times and dates within the conferencing application. A sub-hash with the following keys:
     * **time_24hr:** Whether times are displayed as 24-hour. Default false (display times as 12-hour with AM/PM)
 
 
