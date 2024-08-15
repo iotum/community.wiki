@@ -1331,6 +1331,8 @@ Response body (application/json):
     "meeting_url": "https://company.reseller.tld/conf/call/1234567",
                      "role": "COMPANY_ADMIN",
               "access_code": "1234567"
+                "plan_slug": "small_plan",
+             "add_on_slugs": ["recording"]
 	}
 	{,
                   "host_id": 10,
@@ -1338,7 +1340,9 @@ Response body (application/json):
                     "email": "jane@company.tld",
     "meeting_url": "https://company.reseller.tld/conf/call/1234568",
                      "role": "HOST",
-              "access_code": "1234568"
+              "access_code": "1234568",
+                "plan_slug": "medium_plan",
+             "add_on_slugs": ["recording"]
 	}
 ]
 ```
@@ -1360,6 +1364,8 @@ Response body (application/json):
 * **meeting_url**: The meeting url is the web location of the Host’s meeting room
 * **role**: one of RESELLER_ADMIN, COMPANY_ADMIN, HOST
 * **access_code**: to be used by non-moderator conference participants, the access code itself as a string (not an object as with fetch)
+* **plan_slug**: slug (unique identifier, see subscription/fetch_products above) for the plan the host is subscribed to
+* **add_on_slugs**: slug[s] for the add-on[s], if any, the host is subscribed to 
 
 
 # 7.0 Contacts
