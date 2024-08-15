@@ -567,7 +567,65 @@ Response body (application/json): "OK"
 **Response**: "OK"
 
 
-## 5.6 Fetch Subscriptions
+## 5.6 Suspend All Subscriptions
+
+ResellerAdmin Only
+
+Suspends all active subscriptions on a company. Subscriptions in other statuses are untouched. Note that this operation is asynchronous; the response status code will be 202 Accepted.
+
+
+```
+POST "/enterprise_api/subscription/suspend_all"
+
+Request body (application/json):
+{
+              "auth_token": "dd6d5d51-9ea5-4c4c-82c8-677267aece98",
+              "company_id": 5
+}
+
+Response body (application/json): "OK"
+```
+
+
+**Request:**
+
+
+
+* **company_id:** The id of the company you wish to suspend this Subscription for.
+* **slug:** alphabetic unique identifier for the product to suspend (see fetch_products above)
+
+**Response:** "OK"
+
+
+## 5.7 Reactivate All Subscriptions
+
+Reactivates all suspended subscriptions on a company. Subscriptions in other statuses are untouched. Note that this operation is asynchronous; the response status code will be 202 Accepted.
+
+
+```
+POST "/enterprise_api/subscription/reactivate_all"
+
+Request body (application/json):
+{
+              "auth_token": "dd6d5d51-9ea5-4c4c-82c8-677267aece98",
+              "company_id": 5
+}
+
+Response body (application/json): "OK"
+```
+
+
+**Request:**
+
+
+
+* **company_id:** The id of the company you wish to reactivate this Subscription for.
+* **slug:** alphabetic unique identifier for the product to reactivate (see fetch_products above)
+
+**Response:** "OK"
+
+
+## 5.8 Fetch Subscriptions
 
 ResellerAdmin Only
 
