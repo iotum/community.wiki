@@ -77,6 +77,26 @@ Optional parameters:
 <iframe allow="camera;microphone;fullscreen;display-capture" src="[your-domain].com/auth?host_id=8&login_token_public_key=a1b2c3d4e5f6&redirect_url=/conf/meetings/upcoming&after_call_url=https://en.wikipedia.org" />
 ```
 
+## 10.3 SSO into Mobile App via Deeplink
+To SSO and login to our mobile app via a deeplink, render a link to `/mobile_auth` with valid SSO parameters for the user to tap and initiate a deeplink. In the case of the mobile app not already installed, the page will fallback to SSO via GET in section 10.1 and login the user in the mobile webview. Deeplink must be on the same subdomain and site domain for the login to be successful.
+
+Required parameters:
+
+
+* **host_id**: The account number of the user, retrieved from host endpoints (section 6.0)
+* **login_token_public_key:** A host-specific authorization token, retrieved from host endpoints (section 6.0)
+* **redirect_url:** What page the user should land on after logging in. This could be the dashboard or a specific meeting room. **Must be a relative URL**.
+
+Optional parameters:
+
+
+* **remember_me:** If optional provided value is `1`, the login credentials will be stored in a secure cookie instead of in the session
+
+Link Example:
+```
+<a href="[your-subdomain].[your-domain].com/mobile_auth?host_id=8&login_token_public_key=a1b2c3d4e5f6&redirect_url=/conf/conferencescreate" />
+```
+
 # Open ID Connect Protocol
 **Signing Into Iotum using Partner Authority**
 
