@@ -388,7 +388,8 @@ Request body (application/json):
 {
               "auth_token": "dd6d5d51-9ea5-4c4c-82c8-677267aece98",
               "company_id": 5,
-              "slug": "small_plan"
+              "slug": "small_plan",
+              "subscribe_all_hosts": false
 }
 
 Response body (application/json): "OK"
@@ -406,6 +407,7 @@ Response body (application/json): "OK"
     * If set to null, the current plan(s) of the company will not be canceled and instead the company will be subscribed to the provided plan in addition to their existing plan(s).
     * When omitted (no key/value not present in the request body), the default behavior of switching the company’s current plan with the new plan will be applied.
 * **host_limit:** A positive integer value that the new subscription’s host limit should be set to. When subscribing to a product that is using the per-host pricing method, the host_limit value provided will be multiplied by the per-host price of the product to determine and set the total amount of the monthly subscription charges.
+* **subscribe_all_hosts:** Optional (default true). Whether to also add this subscription to all existing hosts. If false, the company, but no hosts, will be subscribed to the product. However, hosts can subsequently be subscribe via host/create or host/update (see below).
 
 **Response**: "OK"
 
