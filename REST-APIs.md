@@ -1100,6 +1100,9 @@ Request body (application/json):
               "auth_token": "dd6d5d51-9ea5-4c4c-82c8-677267aece98",
               "host_id": 8
 }
+
+
+Response code 202.
 ```
 
 
@@ -1125,6 +1128,8 @@ Request body (application/json):
               "auth_token": "dd6d5d51-9ea5-4c4c-82c8-677267aece98",
               "host_id": 8
 }
+
+Response message: OK
 ```
 
 
@@ -1150,6 +1155,8 @@ Request body (application/json):
               "auth_token": "dd6d5d51-9ea5-4c4c-82c8-677267aece98",
               "host_id": 8
 }
+
+Response message: OK
 ```
 
 
@@ -1832,7 +1839,7 @@ Steps to add a new file:
 
 
 
-1. Request a pre-signed URL to upload \
+1. Request a pre-signed URL to upload
 
 
     ```
@@ -1854,12 +1861,13 @@ Response body (application/json):
 ```
 
 
-2. Transfer a local file to the “upload_url” (using PUT) \
- \
-e.g. `curl -T &lt;local file.ext> -L "&lt;upload_url>"`
-3. Notify the completion of upload \
- \
-Status code 409 if the file has already been processed. \
+2. Transfer a local file to the “upload_url” (using PUT)
+
+    e.g. `curl -T <local file.ext> -L "<upload_url>"`
+
+3. Notify the completion of upload
+
+Status code 409 if the file has already been processed.
 
 
     ```
@@ -1997,117 +2005,76 @@ ResellerAdmin/CompanyAdmin
 Create a new scheduled conference
 
 
-<table>
-  <tr>
-   <td><code>POST "/enterprise_api/conference/create" \
- \
-Request body (application/json): \
-{</code>
-<p>
-<code>               "auth_token": "dd6d5d51-9ea5-4c4c-82c8-677267aece98", \
-                  "host_id": 1,</code>
-<p>
-<code>                  "subject": "Test Conference",</code>
-<p>
-<code>                   "agenda": "An agenda",</code>
-<p>
-<code>                    "start": "2020-09-19 13:00:00",</code>
-<p>
-<code>                "time_zone": "America/Toronto",</code>
-<p>
-<code>                 "duration": 60,</code>
-<p>
-<code>              "auto_record": "none",</code>
-<p>
-<code>              "auto_stream": "none",</code>
-<p>
-<code>          "auto_transcribe": false,</code>
-<p>
-<code>     "one_time_access_code": true,</code>
-<p>
-<code>               "secure_url": false,</code>
-<p>
-<code> "host_initiated_recording": true,</code>
-<p>
-<code>             "security_pin": "123456",</code>
-<p>
-<code>                "mute_mode": "conversation",</code>
-<p>
-<code>             "participants": [ 2, 3 ],</code>
-<p>
-<code>     "broadcast_stream_url": "https://domain/something.mp4"</code>
-<p>
-<code>}</code>
-<p>
-<code> \
-Response body (application/json): \
-{</code>
-<p>
-<code>            "conference_id": 183,</code>
-<p>
-<code>                  "subject": "Test Conference",</code>
-<p>
-<code>                   "agenda": "An agenda",</code>
-<p>
-<code>                    "start": "2020-09-19 13:00:00", \
-                 "end_time": "2020-09-19 14:00:00",</code>
-<p>
-<code>                   "active": false </code>
-<p>
-<code>                "time_zone": "America/Toronto",</code>
-<p>
-<code>                 "duration": 60,</code>
-<p>
-<code>              "auto_record": "none",</code>
-<p>
-<code>              "auto_stream": "none",</code>
-<p>
-<code>          "auto_transcribe": false,</code>
-<p>
-<code>     "one_time_access_code": 987654321,</code>
-<p>
-<code>             "security_pin": "123456",</code>
-<p>
-<code>                "mute_mode": "conversation",</code>
-<p>
-<code>                 "room_url":</code>
-<p>
-<code>                    "https://subdomain.domain.tld/conf/call/987654321",</code>
-<p>
-<code>               "recordings": [],</code>
-<p>
-<code>             "participants": [ 1, 2, 3 ],</code>
-<p>
-<code>               "moderators": [ 1 ],</code>
-<p>
-<code>             "is_streaming": false,</code>
-<p>
-<code>          "moderator_token": "cnzrvyEeJp3H",</code>
-<p>
-<code>       "participant_emails": </code>
-<p>
-<code>                         [</code>
-<p>
-<code>                           {"email": "bob@iotum.com", "moderator": true},</code>
-<p>
-<code>                           {"email": "alice@iotum.com", "moderator": false}</code>
-<p>
-<code>                         ],</code>
-<p>
-<code>         "broadcast_stream_url": </code>
-<p>
-<code>                     {"source": url,</code>
-<p>
-<code>                       "state": null|'NEW'|'STARTED'|'STOPPED'|'FAILED'}</code>
-<p>
-<code>}</code>
-   </td>
-  </tr>
-  <tr>
-   <td>
-   </td>
-  </tr>
-</table>
+```
+POST "/enterprise_api/conference/create" 
+ 
+Request body (application/json): {
+  "auth_token": "dd6d5d51-9ea5-4c4c-82c8-677267aece98",
+  "host_id": 1,
+  "subject": "Test Conference",
+  "agenda": "An agenda",
+  "start": "2020-09-19 13:00:00",
+  "time_zone": "America/Toronto",
+  "duration": 60,
+  "auto_record": "none",
+  "auto_stream": "none",
+  "auto_transcribe": false,
+  "one_time_access_code": true,
+  "secure_url": false,
+  "host_initiated_recording": true,
+  "security_pin": "123456",
+  "mute_mode": "conversation",
+  "participants": [
+    2,
+    3
+  ],
+  "broadcast_stream_url": "https://domain/something.mp4"
+}
+
+ 
+Response body (application/json): {
+  "conference_id": 183,
+  "subject": "Test Conference",
+  "agenda": "An agenda",
+  "start": "2020-09-19 13:00:00",
+  "end_time": "2020-09-19 14:00:00",
+  "active": false,
+  "time_zone": "America/Toronto",
+  "duration": 60,
+  "auto_record": "none",
+  "auto_stream": "none",
+  "auto_transcribe": false,
+  "one_time_access_code": 987654321,
+  "security_pin": "123456",
+  "mute_mode": "conversation",
+  "room_url": "https://subdomain.domain.tld/conf/call/987654321",
+  "recordings": [],
+  "participants": [
+    1,
+    2,
+    3
+  ],
+  "moderators": [
+    1
+  ],
+  "is_streaming": false,
+  "moderator_token": "cnzrvyEeJp3H",
+  "participant_emails": [
+    {
+      "email": "bob@iotum.com",
+      "moderator": true
+    },
+    {
+      "email": "alice@iotum.com",
+      "moderator": false
+    }
+  ],
+  "broadcast_stream_url": {
+    "source": url,
+    "state": null|'NEW'|'STARTED'|'STOPPED'|'FAILED'
+  }
+}
+```
 
 
 **Request:**
@@ -2181,76 +2148,46 @@ ResellerAdmin/CompanyAdmin
 Creates an active reservationless conference call immediately. Mainly used for creating a reservationless call with a one time access code and/or a secure URL. Otherwise iotum can automatically create that reservationless call just by navigating to a host’s meeting URL.
 
 
-<table>
-  <tr>
-   <td><code>POST "/enterprise_api/conference/create/reservationless" \
- \
-Request body (application/json): \
-{</code>
-<p>
-<code>               "auth_token": "dd6d5d51-9ea5-4c4c-82c8-677267aece98", \
-                  "host_id": 183,</code>
-<p>
-<code>     "one_time_access_code": true,</code>
-<p>
-<code>               "secure_url": false</code>
-<p>
-<code>}</code>
-<p>
-<code> \
-Response body (application/json): \
-{</code>
-<p>
-<code>            "conference_id": 183,</code>
-<p>
-<code>                  "subject": "Test Conference",</code>
-<p>
-<code>                   "agenda": "null",</code>
-<p>
-<code>                    "start": "2020-09-19 13:00:00",</code>
-<p>
-<code>                 "end_time": "2020-09-19 14:00:00",</code>
-<p>
-<code>                   "active": true</code>
-<p>
-<code>                "time_zone": "America/Toronto",</code>
-<p>
-<code>                 "duration": 60,</code>
-<p>
-<code>              "auto_record": "none",</code>
-<p>
-<code>              "auto_stream": "none",</code>
-<p>
-<code>          "auto_transcribe": false,</code>
-<p>
-<code>     "one_time_access_code": 987654321,</code>
-<p>
-<code>             "security_pin": "123456",</code>
-<p>
-<code>                "mute_mode": "conversation",</code>
-<p>
-<code>                 "room_url":</code>
-<p>
-<code>                    "https://subdomain.domain.tld/conf/call/987654321",</code>
-<p>
-<code>               "recordings": [],</code>
-<p>
-<code>             "participants": [ 1, 2, 3 ],</code>
-<p>
-<code>               "moderators": [ 1 ],</code>
-<p>
-<code>             "is_streaming": false,</code>
-<p>
-<code>          "moderator_token": "cnzrvyEeJp3H"</code>
-<p>
-<code>}</code>
-   </td>
-  </tr>
-  <tr>
-   <td>
-   </td>
-  </tr>
-</table>
+```
+POST "/enterprise_api/conference/create/reservationless" 
+ 
+Request body (application/json): {
+  "auth_token": "dd6d5d51-9ea5-4c4c-82c8-677267aece98",
+  "host_id": 183,
+  "one_time_access_code": true,
+  "secure_url": false
+}
+
+ 
+Response body (application/json): {
+  "conference_id": 183,
+  "subject": "Test Conference",
+  "agenda": "null",
+  "start": "2020-09-19 13:00:00",
+  "end_time": "2020-09-19 14:00:00",
+  "active": true,
+  "time_zone": "America/Toronto",
+  "duration": 60,
+  "auto_record": "none",
+  "auto_stream": "none",
+  "auto_transcribe": false,
+  "one_time_access_code": 987654321,
+  "security_pin": "123456",
+  "mute_mode": "conversation",
+  "room_url": "https://subdomain.domain.tld/conf/call/987654321",
+  "recordings": [],
+  "participants": [
+    1,
+    2,
+    3
+  ],
+  "moderators": [
+    1
+  ],
+  "is_streaming": false,
+  "moderator_token": "cnzrvyEeJp3H"
+}
+```
 
 
 **Request:**
@@ -2292,92 +2229,56 @@ ResellerAdmin/CompanyAdmin
 
 Update a scheduled conference
 
+```
+POST "/enterprise_api/conference/update" 
+ 
+Request body (application/json): {
+  "auth_token": "dd6d5d51-9ea5-4c4c-82c8-677267aece98",
+  "conference_id": 183,
+  "subject": "Test Conference",
+  "agenda": "An agenda",
+  "start": "2020-09-19 13:00:00",
+  "time_zone": "America/Toronto",
+  "duration": 60,
+  "auto_record": "none",
+  "auto_transcribe": false,
+  "one_time_access_code": false,
+  "mute_mode": "conversation",
+  "Participants": [
+    2,
+    3
+  ]
+}
 
-<table>
-  <tr>
-   <td><code>POST "/enterprise_api/conference/update" \
- \
-Request body (application/json): \
-{</code>
-<p>
-<code>               "auth_token": "dd6d5d51-9ea5-4c4c-82c8-677267aece98", \
-            "conference_id": 183,</code>
-<p>
-<code>                  "subject": "Test Conference",</code>
-<p>
-<code>                   "agenda": "An agenda",</code>
-<p>
-<code>                    "start": "2020-09-19 13:00:00",</code>
-<p>
-<code>                "time_zone": "America/Toronto",</code>
-<p>
-<code>                 "duration": 60,</code>
-<p>
-<code>              "auto_record": "none",</code>
-<p>
-<code>          "auto_transcribe": false,</code>
-<p>
-<code>     "one_time_access_code": false,</code>
-<p>
-<code>                "mute_mode": "conversation",</code>
-<p>
-<code>             "Participants": [ 2, 3 ]</code>
-<p>
-<code>}</code>
-<p>
-<code> \
-Response body (application/json): \
-{</code>
-<p>
-<code>            "conference_id": 183,</code>
-<p>
-<code>                  "subject": "Test Conference",</code>
-<p>
-<code>                   "agenda": "An agenda",</code>
-<p>
-<code>                    "start": "2020-09-19 13:00:00",</code>
-<p>
-<code>                 "end_time": "2020-09-19 14:00:00",</code>
-<p>
-<code>                   "active": false </code>
-<p>
-<code>                "time_zone": "America/Toronto",</code>
-<p>
-<code>                 "duration": 60,</code>
-<p>
-<code>              "auto_record": "none",</code>
-<p>
-<code>          "auto_transcribe": false,</code>
-<p>
-<code>     "one_time_access_code": 987654321,</code>
-<p>
-<code>             "security_pin": "123456",</code>
-<p>
-<code>                "mute_mode": "conversation",</code>
-<p>
-<code>                 "room_url":</code>
-<p>
-<code>                    "https://subdomain.domain.tld/conf/call/987654321",</code>
-<p>
-<code>               "recordings": [],</code>
-<p>
-<code>             "participants": [ 1, 2, 3 ],</code>
-<p>
-<code>               "moderators": [ 1 ],</code>
-<p>
-<code>             "is_streaming": false,</code>
-<p>
-<code>          "moderator_token": "cnzrvyEeJp3H"</code>
-<p>
-<code>}</code>
-   </td>
-  </tr>
-  <tr>
-   <td>
-   </td>
-  </tr>
-</table>
-
+ 
+Response body (application/json): {
+  "conference_id": 183,
+  "subject": "Test Conference",
+  "agenda": "An agenda",
+  "start": "2020-09-19 13:00:00",
+  "end_time": "2020-09-19 14:00:00",
+  "active": false,
+  "time_zone": "America/Toronto",
+  "duration": 60,
+  "auto_record": "none",
+  "auto_transcribe": false,
+  "one_time_access_code": 987654321,
+  "security_pin": "123456",
+  "mute_mode": "conversation",
+  "room_url": "https://subdomain.domain.tld/conf/call/987654321",
+  "recordings": [],
+  "participants": [
+    1,
+    2,
+    3
+  ],
+  "moderators": [
+    1
+  ],
+  "is_streaming": false,
+  "moderator_token": "cnzrvyEeJp3H"
+}
+```
 
 **Request:**
 
@@ -2406,31 +2307,22 @@ Response body (application/json): \
 * **participants**: List of contact IDs to be included as participants.
 * **participant_emails:** Alternatively participants can be listed via emails with moderators specified. If a participant’s emails is not on the host’s contact list, it will be added:
 
-<table>
-  <tr>
-   <td>
-<code>POST "/enterprise_api/conference/update" \
- \
-Request body (application/json): \
-{</code>
-<p>
-<code>  "participant_emails": [</code>
-<p>
-<code>                          {"email": "bob@iotum.com", "moderator": true},                               </code>
-<p>
-<code>                          {"email": "alice@iotum.com", "moderator": false}</code>
-<p>
-<code>                        ]</code>
-<p>
-<code>}     </code>
-   </td>
-  </tr>
-  <tr>
-   <td>
-   </td>
-  </tr>
-</table>
-
+```
+POST "/enterprise_api/conference/update" 
+ 
+Request body (application/json): {
+  "participant_emails": [
+    {
+      "email": "bob@iotum.com",
+      "moderator": true
+    },
+    {
+      "email": "alice@iotum.com",
+      "moderator": false
+    }
+  ]
+}
+```
 
 **Response:**
 
@@ -2443,85 +2335,51 @@ ResellerAdmin/CompanyAdmin
 
 Fetch a scheduled conference details
 
+```
+POST "/enterprise_api/conference/fetch"
 
-<table>
-  <tr>
-   <td><code>POST "/enterprise_api/conference/fetch" \
- \
-Request body (application/json): \
-{</code>
-<p>
-<code>               "auth_token": "dd6d5d51-9ea5-4c4c-82c8-677267aece98", \
-            "conference_id": 183</code>
-<p>
-<code>}</code>
-<p>
-<code> \
-Response body (application/json): \
-{</code>
-<p>
-<code>            "conference_id": 183,</code>
-<p>
-<code>                  "subject": "Test Conference",</code>
-<p>
-<code>                   "agenda": "An agenda",</code>
-<p>
-<code>                    "start": "2020-09-19 13:00:00",</code>
-<p>
-<code>                 "end_time": "2020-09-19 14:00:00",</code>
-<p>
-<code>                   "active": false </code>
-<p>
-<code>                "time_zone": "America/Toronto",</code>
-<p>
-<code>                 "duration": 60,</code>
-<p>
-<code>              "auto_record": "none",</code>
-<p>
-<code>              "auto_stream": "none",</code>
-<p>
-<code>          "auto_transcribe": false,</code>
-<p>
-<code>     "one_time_access_code": 987654321,</code>
-<p>
-<code>             "security_pin": "123456",</code>
-<p>
-<code>                "mute_mode": "conversation",</code>
-<p>
-<code>                 "room_url":</code>
-<p>
-<code>                    "https://subdomain.domain.tld/conf/call/987654321",</code>
-<p>
-<code>               "recordings": [{</code>
-<p>
-<code>                       "id": 12345,</code>
-<p>
-<code>               "start_time": "2020-09-19 13:00:00",</code>
-<p>
-<code>                 "end_time": "2020-09-19 14:00:00",</code>
-<p>
-<code>                     "type": "video",</code>
-<p>
-<code>         "publishing_state": "published",</code>
-<p>
-<code>            "download_link": "https://subdomain.domain.tld/recording/inline/dc68df6c8a5.mp4",</code>
-<p>
-<code>             "participants": [ 1, 2, 3 ],</code>
-<p>
-<code>               "moderators": [ 1 ],</code>
-<p>
-<code>             "is_streaming": false,</code>
-<p>
-<code>          "moderator_token": "cnzrvyEeJp3H"</code>
-<p>
-<code>}</code>
-   </td>
-  </tr>
-  <tr>
-   <td>
-   </td>
-  </tr>
-</table>
+Request body (application/json): {
+  "auth_token": "dd6d5d51-9ea5-4c4c-82c8-677267aece98",
+  "conference_id": 183
+}
+
+
+Response body (application/json): {
+  "conference_id": 183,
+  "subject": "Test Conference",
+  "agenda": "An agenda",
+  "start": "2020-09-19 13:00:00",
+  "end_time": "2020-09-19 14:00:00",
+  "active": false,
+  "time_zone": "America/Toronto",
+  "duration": 60,
+  "auto_record": "none",
+  "auto_stream": "none",
+  "auto_transcribe": false,
+  "one_time_access_code": 987654321,
+  "security_pin": "123456",
+  "mute_mode": "conversation",
+  "room_url": "https://subdomain.domain.tld/conf/call/987654321",
+  "recordings": [
+    {
+      "id": 12345,
+      "start_time": "2020-09-19 13:00:00",
+      "end_time": "2020-09-19 14:00:00",
+      "type": "video",
+      "publishing_state": "published",
+      "download_link": "https://subdomain.domain.tld/recording/inline/dc68df6c8a5.mp4",
+      "participants": [
+        1,
+        2,
+        3
+      ],
+      "moderators": [
+        1
+      ],
+      "is_streaming": false,
+      "moderator_token": "cnzrvyEeJp3H"
+    }
+```
 
 
 **Request:**
@@ -2544,256 +2402,127 @@ When given a request parameter of “output” set to “detail”, the response
 
 **Example of Detailed Conference Output:**
 
-
-<table>
-  <tr>
-   <td><code>Detailed Conference Output:</code>
-<p>
-<code> \
-{</code>
-<p>
-<code> "agenda": null,</code>
-<p>
-<code> "subject": "Wes's Meeting",</code>
-<p>
-<code> "start_time": "2022-06-03 16:30:00",</code>
-<p>
-<code> "end_time": "2022-06-03 16:43:00",</code>
-<p>
-<code> "day": "Friday",</code>
-<p>
-<code> "month": "June",</code>
-<p>
-<code> "year": "2022",</code>
-<p>
-<code> "conference_mode": "CONVERSATION_MODE",</code>
-<p>
-<code> "recurrence": null,</code>
-<p>
-<code> "one_time_access_code": false,</code>
-<p>
-<code> "additional_security_type": 1,</code>
-<p>
-<code> "cancelled": false,</code>
-<p>
-<code> "participants": [</code>
-<p>
-<code>   {</code>
-<p>
-<code>     "id": 128,</code>
-<p>
-<code>     "person_id": 1,</code>
-<p>
-<code>     "name": "Wes",</code>
-<p>
-<code>     "email": "wesley@iotum.com",</code>
-<p>
-<code>     "live_cdrs": [</code>
-<p>
-<code>       {</code>
-<p>
-<code>         "id": 35,</code>
-<p>
-<code>         "ani": "+4361891128",</code>
-<p>
-<code>         "dnis": "2342342",</code>
-<p>
-<code>         "start_time": "2022-06-03T16:42:07.000Z",</code>
-<p>
-<code>         "end_time": "2022-06-03T16:43:01.000Z",</code>
-<p>
-<code>         "is_internet?": true,</code>
-<p>
-<code>         "minute_usage": {</code>
-<p>
-<code>           "minutes": 1,</code>
-<p>
-<code>           "billing_group": "webrtc_billing",</code>
-<p>
-<code>           "rate": null,</code>
-<p>
-<code>           "cost": null,</code>
-<p>
-<code>           "chargeable_minutes": null</code>
-<p>
-<code>         }</code>
-<p>
-<code>       }</code>
-<p>
-<code>     ]</code>
-<p>
-<code>   }</code>
-<p>
-<code> ],</code>
-<p>
-<code> "invited_count": 1,</code>
-<p>
-<code> "attended_count": 1,</code>
-<p>
-<code> "chat_messages": [</code>
-<p>
-<code>   {</code>
-<p>
-<code>     "id": 318,</code>
-<p>
-<code>     "content": "message 1",</code>
-<p>
-<code>     "participant_id": 128,</code>
-<p>
-<code>     "created_at": "2022-06-03T12:42:10.976-04:00"</code>
-<p>
-<code>   },</code>
-<p>
-<code>   {</code>
-<p>
-<code>     "id": 319,</code>
-<p>
-<code>     "content": "message 2",</code>
-<p>
-<code>     "participant_id": 128,</code>
-<p>
-<code>     "created_at": "2022-06-03T12:42:12.360-04:00"</code>
-<p>
-<code>   },</code>
-<p>
-<code>   {</code>
-<p>
-<code>     "id": 320,</code>
-<p>
-<code>     "content": "",</code>
-<p>
-<code>     "participant_id": 128,</code>
-<p>
-<code>     "created_at": "2022-06-03T12:42:18.743-04:00"</code>
-<p>
-<code>   }</code>
-<p>
-<code> ],</code>
-<p>
-<code> "uploaded_documents": [</code>
-<p>
-<code>   {</code>
-<p>
-<code>     "id": 12,</code>
-<p>
-<code>     "filename": "network.png",</code>
-<p>
-<code>     "size": 319419,</code>
-<p>
-<code>     "key": "d4d029a8-a3c3-4c96-b8c6-d8b7c9440d83",</code>
-<p>
-<code>     "presentation_status": "ready",</code>
-<p>
-<code>     "content_library": false,</code>
-<p>
-<code>     "participant_id": 128,</code>
-<p>
-<code>     "chat_message_id": 320,</code>
-<p>
-<code>     "mimetype": "image/png",</code>
-<p>
-<code>     "download_link": "https://wes.callbridge.com/drive_files/download/d4d029a8-a3c3-4c96-b8c6-d8b7c9440d83.png",</code>
-<p>
-<code>     "image_preview_link": "https://wes.callbridge.com/drive_files/image_preview?key=d4d029a8-a3c3-4c96-b8c6-d8b7c9440d83",</code>
-<p>
-<code>     "presentation_slides": [</code>
-<p>
-<code>       {</code>
-<p>
-<code>         "page_number": 1,</code>
-<p>
-<code>         "width": 1763,</code>
-<p>
-<code>         "height": 842,</code>
-<p>
-<code>         "image_preview_link": "https://wes.callbridge.com/drive_files/image_preview?key=d4d029a8-a3c3-4c96-b8c6-d8b7c9440d83&page=1"</code>
-<p>
-<code>       }</code>
-<p>
-<code>     ]</code>
-<p>
-<code>   }</code>
-<p>
-<code> ],</code>
-<p>
-<code> "recordings": [</code>
-<p>
-<code>    {</code>
-<p>
-<code>      "transcription_segments": [],</code>
-<p>
-<code>      "transcription_tags": [],</code>
-<p>
-<code>      "size": {}</code>
-<p>
-<code>    },</code>
-<p>
-<code>    {  </code>
-<p>
-<code>      "transcription_segments": [],</code>
-<p>
-<code>      "transcription_tags": [],</code>
-<p>
-<code>      "size": {</code>
-<p>
-<code>        "mp4": 527562,</code>
-<p>
-<code>        "mp3": 445797</code>
-<p>
-<code>      }</code>
-<p>
-<code>   }</code>
-<p>
-<code> ],</code>
-<p>
-<code> "sentiment_available": false,</code>
-<p>
-<code> "sentiment_mean": null,</code>
-<p>
-<code> "sentiment_max": null,</code>
-<p>
-<code> "sentiment_min": null,</code>
-<p>
-<code> "has_video": false,</code>
-<p>
-<code> "has_audio": false,</code>
-<p>
-<code> "conference_id": 109,</code>
-<p>
-<code> "moderators": [</code>
-<p>
-<code>   {</code>
-<p>
-<code>     "person_id": 1,</code>
-<p>
-<code>     "name": "Wes",</code>
-<p>
-<code>     "email": "wesley@iotum.com"</code>
-<p>
-<code>   }</code>
-<p>
-<code> ],</code>
-<p>
-<code> "is_streaming": false,</code>
-<p>
-<code> "time_zone": "UTC",</code>
-<p>
-<code> "room_url": "https://wes.callbridge.com/conf/call/4361891",</code>
-<p>
-<code> "moderator_token": "xEQQUzqh_VZn",</code>
-<p>
-<code> "duration": 1,</code>
-<p>
-<code> "mute_mode": "conversation"</code>
-<p>
-<code>}</code>
-   </td>
-  </tr>
-  <tr>
-   <td>
-   </td>
-  </tr>
-</table>
+```json
+{
+  "agenda": null,
+  "subject": "Wes's Meeting",
+  "start_time": "2022-06-03 16:30:00",
+  "end_time": "2022-06-03 16:43:00",
+  "day": "Friday",
+  "month": "June",
+  "year": "2022",
+  "conference_mode": "CONVERSATION_MODE",
+  "recurrence": null,
+  "one_time_access_code": false,
+  "additional_security_type": 1,
+  "cancelled": false,
+  "participants": [
+    {
+      "id": 128,
+      "person_id": 1,
+      "name": "Wes",
+      "email": "wesley@iotum.com",
+      "live_cdrs": [
+        {
+          "id": 35,
+          "ani": "+4361891128",
+          "dnis": "2342342",
+          "start_time": "2022-06-03T16:42:07.000Z",
+          "end_time": "2022-06-03T16:43:01.000Z",
+          "is_internet?": true,
+          "minute_usage": {
+            "minutes": 1,
+            "billing_group": "webrtc_billing",
+            "rate": null,
+            "cost": null,
+            "chargeable_minutes": null
+          }
+        }
+      ]
+    }
+  ],
+  "invited_count": 1,
+  "attended_count": 1,
+  "chat_messages": [
+    {
+      "id": 318,
+      "content": "message 1",
+      "participant_id": 128,
+      "created_at": "2022-06-03T12:42:10.976-04:00"
+    },
+    {
+      "id": 319,
+      "content": "message 2",
+      "participant_id": 128,
+      "created_at": "2022-06-03T12:42:12.360-04:00"
+    },
+    {
+      "id": 320,
+      "content": "",
+      "participant_id": 128,
+      "created_at": "2022-06-03T12:42:18.743-04:00"
+    }
+  ],
+  "uploaded_documents": [
+    {
+      "id": 12,
+      "filename": "network.png",
+      "size": 319419,
+      "key": "d4d029a8-a3c3-4c96-b8c6-d8b7c9440d83",
+      "presentation_status": "ready",
+      "content_library": false,
+      "participant_id": 128,
+      "chat_message_id": 320,
+      "mimetype": "image/png",
+      "download_link": "https://wes.callbridge.com/drive_files/download/d4d029a8-a3c3-4c96-b8c6-d8b7c9440d83.png",
+      "image_preview_link": "https://wes.callbridge.com/drive_files/image_preview?key=d4d029a8-a3c3-4c96-b8c6-d8b7c9440d83",
+      "presentation_slides": [
+        {
+          "page_number": 1,
+          "width": 1763,
+          "height": 842,
+          "image_preview_link": "https://wes.callbridge.com/drive_files/image_preview?key=d4d029a8-a3c3-4c96-b8c6-d8b7c9440d83&page=1"
+        }
+      ]
+    }
+  ],
+  "recordings": [
+    {
+      "transcription_segments": [],
+      "transcription_tags": [],
+      "size": {}
+    },
+    {
+      "transcription_segments": [],
+      "transcription_tags": [],
+      "size": {
+        "mp4": 527562,
+        "mp3": 445797
+      }
+    }
+  ],
+  "sentiment_available": false,
+  "sentiment_mean": null,
+  "sentiment_max": null,
+  "sentiment_min": null,
+  "has_video": false,
+  "has_audio": false,
+  "conference_id": 109,
+  "moderators": [
+    {
+      "person_id": 1,
+      "name": "Wes",
+      "email": "wesley@iotum.com"
+    }
+  ],
+  "is_streaming": false,
+  "time_zone": "UTC",
+  "room_url": "https://wes.callbridge.com/conf/call/4361891",
+  "moderator_token": "xEQQUzqh_VZn",
+  "duration": 1,
+  "mute_mode": "conversation"
+}
+```
 
 
 **Response:**
@@ -2898,31 +2627,20 @@ ResellerAdmin/CompanyAdmin
 Cancel a scheduled conference
 
 
-<table>
-  <tr>
-   <td><code>POST "/enterprise_api/conference/cancel" \
- \
-Request body (application/json): \
-{</code>
-<p>
-<code>               "auth_token": "dd6d5d51-9ea5-4c4c-82c8-677267aece98",</code>
-<p>
-<code>            "conference_id": 183              \
-}</code>
-<p>
-<code>Response body (application/json): \
-{</code>
-<p>
-<code>                  "message": "OK"</code>
-<p>
-<code>}</code>
-   </td>
-  </tr>
-  <tr>
-   <td>
-   </td>
-  </tr>
-</table>
+```
+POST "/enterprise_api/conference/cancel"
+
+Request body (application/json):
+{
+    "auth_token": "dd6d5d51-9ea5-4c4c-82c8-677267aece98",
+    "conference_id": 183
+}
+
+Response body (application/json):
+{
+    "message": "OK"
+}
+```
 
 
 **Request:**
@@ -2944,33 +2662,20 @@ ResellerAdmin/CompanyAdmin
 
 Ends an active conference
 
+```
+POST "/enterprise_api/conference/end"
 
-<table>
-  <tr>
-   <td><code>POST "/enterprise_api/conference/end" \
- \
-Request body (application/json): \
-{</code>
-<p>
-<code>               "auth_token": "dd6d5d51-9ea5-4c4c-82c8-677267aece98",</code>
-<p>
-<code>            "conference_id": 183              \
-}</code>
-<p>
-<code>Response body (application/json): \
-{</code>
-<p>
-<code>                  "message": "OK"</code>
-<p>
-<code>}</code>
-   </td>
-  </tr>
-  <tr>
-   <td>
-   </td>
-  </tr>
-</table>
+Request body (application/json):
+{
+    "auth_token": "dd6d5d51-9ea5-4c4c-82c8-677267aece98",
+    "conference_id": 183
+}
 
+Response body (application/json):
+{
+    "message": "OK"
+}
+```
 
 
 ## 8.8 Fetch Participant Contact Details
