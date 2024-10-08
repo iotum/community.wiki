@@ -13,7 +13,7 @@ Required parameters:
 
 * **host_id**: The account number of the user, retrieved from host endpoints (section 6.0)
 * **login_token_public_key:** A host-specific authorization token, retrieved from host endpoints (section 6.0)
-* **redirect_url:** What page the user should land on after logging in. This could be the dashboard or a specific meeting room. Can be a relative URL.
+* **redirect_url:** What page the user should land on after logging in. This could be the dashboard or a specific meeting room. MUST be a relative URL.
 
 Optional parameters:
 
