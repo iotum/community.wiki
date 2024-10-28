@@ -20,6 +20,8 @@ Optional parameters:
 
 
 * **after_call_url:** If provided, the user will redirect to the provided URL after exiting a call. If it's not within our domain, you must provide a full URL with scheme (http:// or https://)
+* **return_url:** If provided, a 'back' button will be rendered on their meeting dashboard that will redirect the browser to the url provided (http:// or https://)
+
 
 **Post Example:**
 
@@ -32,7 +34,8 @@ Request body (application/json):
               "host_id": 8,
               "login_token_public_key": "a1b2c3d4e5f6",
               "redirect_url": "/conf/meetings/upcoming",
-              "after_call_url": "https://en.wikipedia.org"
+              "after_call_url": "https://en.wikipedia.org",
+              "return_url": "https://en.wikipedia.org"
 }
 ```
 
