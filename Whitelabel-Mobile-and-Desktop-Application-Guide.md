@@ -75,7 +75,7 @@ Iotum has built an easy to use experience for users to install and join meetings
 
 Digicert usually gives you links to download and install these, as part of their instructions to setup / install the cert.
 
-2. Install Visual Studio (any version, community edition is free)
+2. Install Visual Studio (any version, community edition is free). Download link: https://visualstudio.microsoft.com/downloads/
 
 3. Using Visual Studio, open any project or a new blank project, and from there install the latest windows sdk (this will give you access to signtool.exe used next). Tools -> Get tools & features -> Search for "windows sdk"
 
