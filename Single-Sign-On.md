@@ -14,13 +14,13 @@ Required parameters:
 * **host_id**: The account number of the user, retrieved from host endpoints (section 6.0)
 * **login_token_public_key:** A host-specific authorization token, retrieved from host endpoints (section 6.0)
 * **redirect_url:** What page the user should land on after logging in. This could be the dashboard or a specific meeting room. MUST be a relative URL.
+  * **return_url:** If provided as an encoded URL parameter in **redirect_url**, a 'back' button will be rendered on their meeting dashboard that will redirect the browser to the url provided (http:// or https://)
 
 Optional parameters:
 
 
 
 * **after_call_url:** If provided, the user will redirect to the provided URL after exiting a call. If it's not within our domain, you must provide a full URL with scheme (http:// or https://)
-* **return_url:** If provided, a 'back' button will be rendered on their meeting dashboard that will redirect the browser to the url provided (http:// or https://)
 
 
 **Post Example:**
@@ -33,9 +33,8 @@ Request body (application/json):
 {
               "host_id": 8,
               "login_token_public_key": "a1b2c3d4e5f6",
-              "redirect_url": "/conf/meetings/upcoming",
+              "redirect_url": "/conf/meetings/upcoming?return_url=https%3A%2F%2Fwww.iotum.com%3Fsearch%3Dparam",
               "after_call_url": "https://en.wikipedia.org",
-              "return_url": "https://en.wikipedia.org"
 }
 ```
 
