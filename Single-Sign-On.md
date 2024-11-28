@@ -33,7 +33,7 @@ Request body (application/json):
 {
               "host_id": 8,
               "login_token_public_key": "a1b2c3d4e5f6",
-              "redirect_url": "/conf/meetings/upcoming?return_url=https%3A%2F%2Fwww.iotum.com%3Fsearch%3Dparam",
+              "redirect_url": "/conf/meetings/upcoming?return_url=https%3A%2F%2Fwww.iotum.com%3Furl%3Dparam",
               "after_call_url": "https://en.wikipedia.org",
 }
 ```
@@ -43,7 +43,8 @@ Request body (application/json):
 
 
 ```
-<a href="[your-domain].com/auth?host_id=8&login_token_public_key=a1b2c3d4e5f6&redirect_url=/conf/create" />
+<a href="[your-domain].com/auth?host_id=8&login_token_public_key=a1b2c3d4e5f6&redirect_url=%2Fconf%2Fmeetings%2Fupcoming%3Furl%3Dparam" />
+<a href="[your-domain].com/auth?host_id=8&login_token_public_key=a1b2c3d4e5f6&redirect_url=%2Fconf%2Fmeetings%2Fupcoming%3Freturn_url%3Dhttps%253A%252F%252Fwww.iotum.com%253Furl%253Dparam" />
 ```
 
 
