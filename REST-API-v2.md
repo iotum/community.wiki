@@ -53,6 +53,6 @@ curl -s \
 ### Webhook
 
 - `vcon_import_success` is sent when the import successfully completes.
-  - example payload: `"{\"uuid\":\"...\",\"company_id\":..,\"host_id\":...}`
+  - example payload (JSON encoded string): `{"uuid":"...", "conference_id":..., "company_id":..., "host_id":...}`
 - `vcon_import_failure` is sent when the import fails.
-  - example payload when the recording link returns 403: `"{\"uuid\":\"...\",\"company_id\":..,\"host_id\":...,\"error\":\"403 Forbidden\"}"`
+  - example payload (JSON encoded string) when the recording link returns 403: `{"uuid":"...", "company_id":.., "host_id":..., "error":"403 Forbidden"}`
