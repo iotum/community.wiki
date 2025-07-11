@@ -730,7 +730,9 @@ Request body (application/json):
                                "transcription_summaries": false },
               "time_format": { "time_24hr": false, "hm_separator": ":", "md_format": "M D", "md_y_comma": true },
                  "no_login": false,
-                   "locale": "en-US"
+                   "locale": "en-US",
+             "country_code": "US",
+                 "time_zone: "US/Eastern"
 }
 
 Response body (application/json):
@@ -773,7 +775,9 @@ Response body (application/json):
                   "sip_uri": "sip:1234567-0@sipgw.reseller.com",
            "disable_emails": { "conference_invitations": true, "conference_reminders": false, "conference_summaries": false, "transcription_summaries": false },
               "time_format": { "time_24hr": false, "hm_separator": ":", "md_format": "M D", "md_y_comma": true },
-                   "locale": "en-US"
+                   "locale": "en-US",
+             "country_code": "US",
+                 "time_zone: "US/Eastern"
 }
 ```
 
@@ -814,6 +818,8 @@ Response body (application/json):
     * **md_y_comma:** Whether to display a comma between month-and-day and year in dates. Default true.
 * **no_login:** Optional. If `true`, disables login via username (email)/password in the web UI (but login via [SSO](https://github.com/iotum/community/wiki/Single-Sign-On) will still be allowed). This also implies `no_welcome_email` and ignores any password in the parameters. **The principal advantage of this is that multiple hosts with the same email may be created if each is `no_login: true` since it removes the authentication credential second purpose of the email.**
 * **locale:** Optional. BCP-47 language preference, changes the user's voice prompts when dialing in and the browser/app UI language. Defaults to English if preferred language is not supported.
+* **country_code:** Optional. Host's country code in [two-letter ISO 3166 format](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2).
+* **time_zone:** Optional. Host's time zone in [tz database (_Region/City_ or _Region/ZoneName_) format](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
 
 **Response:**
 
@@ -842,6 +848,8 @@ Response body (application/json):
     * **md_format:** Template for month and day in medium and long date formats. 'M' will be replaced with medium ('Aug') or long ('August') month, 'D' with 1- or 2-digit day. Default 'M D'. Typical values include 'M D', 'D M', 'D. M'.
     * **md_y_comma:** Whether to display a comma between month-and-day and year in dates. Default true.
 * **locale:** User's stored BCY-47 language preference
+* **country_code:** Host's country code in [two-letter ISO 3166 format](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2).
+* **time_zone:** Host's time zone in [tz database (_Region/City_ or _Region/ZoneName_) format](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
 
 
 ## 6.2 Get Host Account Details
@@ -902,7 +910,9 @@ Response body (application/json):
                   "sip_uri": "sip:1234567-0@sipgw.reseller.com",
            "disable_emails": { "conference_invitations": true, "conference_reminders": false, "conference_summaries": false, "transcription_summaries": false },
               "time_format": { "time_24hr": false, "hm_separator": ":", "md_format": "M D", "md_y_comma": true },
-                   "locale": "en-US"
+                   "locale": "en-US",
+             "country_code": "US",
+                 "time_zone: "US/Eastern"
 }
 ```
 
@@ -941,6 +951,8 @@ Response body (application/json):
     * **md_format:** Template for month and day in medium and long date formats. 'M' will be replaced with medium ('Aug') or long ('August') month, 'D' with 1- or 2-digit day. Default 'M D'. Typical values include 'M D', 'D M', 'D. M'.
     * **md_y_comma:** Whether to display a comma between month-and-day and year in dates. Default true.
 * **locale:** User's stored BCY-47 language preference
+* **country_code:** Host's country code in [two-letter ISO 3166 format](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2).
+* **time_zone:** Host's time zone in [tz database (_Region/City_ or _Region/ZoneName_) format](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
 
 
 ## 6.3 Edit Host Account
@@ -976,7 +988,9 @@ Request body (application/json):
                 "image_url": "https://link.to/image.jpg",
            "disable_emails": { "conference_invitations": true, "conference_reminders": false, "conference_summaries": false, "transcription_summaries": false },
               "time_format": { "time_24hr": false, "hm_separator": ":", "md_format": "M D", "md_y_comma": true },
-                   "locale": "en-US"
+                   "locale": "en-US",
+             "country_code": "US",
+                 "time_zone: "US/Eastern"
 }
 
 Response body (application/json):
@@ -1019,7 +1033,9 @@ Response body (application/json):
                   "sip_uri": "sip:1234567-0@sipgw.reseller.com",
            "disable_emails": { "conference_invitations": true, "conference_reminders": false, "conference_summaries": false, "transcription_summaries": false },
               "time_format": { "time_24hr": false, "hm_separator": ":", "md_format": "M D", "md_y_comma": true },
-                   "locale": "en-US"
+                   "locale": "en-US",
+             "country_code": "US",
+                 "time_zone: "US/Eastern"
 }
 ```
 
@@ -1058,6 +1074,8 @@ Response body (application/json):
     * **md_format:** Template for month and day in medium and long date formats. 'M' will be replaced with medium ('Aug') or long ('August') month, 'D' with 1- or 2-digit day. Default 'M D'. Typical values include 'M D', 'D M', 'D. M'.
     * **md_y_comma:** Whether to display a comma between month-and-day and year in dates. Default true.
 * **locale:** Optional. BCP-47 language preference, changes the user's voice prompts when dialing in and the browser/app UI language. Defaults to English if preferred language is not supported.
+* **country_code:** Optional. Host's country code in [two-letter ISO 3166 format](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2).
+* **time_zone:** Optional. Host's time zone in [tz database (_Region/City_ or _Region/ZoneName_) format](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
 
 **Response:**
 
@@ -1085,6 +1103,8 @@ Response body (application/json):
     * **md_format:** Template for month and day in medium and long date formats. 'M' will be replaced with medium ('Aug') or long ('August') month, 'D' with 1- or 2-digit day. Default 'M D'. Typical values include 'M D', 'D M', 'D. M'.
     * **md_y_comma:** Whether to display a comma between month-and-day and year in dates. Default true.
 * **locale:** User's stored BCY-47 language preference
+* **country_code:** Host's country code in [two-letter ISO 3166 format](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2).
+* **time_zone:** Host's time zone in [tz database (_Region/City_ or _Region/ZoneName_) format](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
 
 
 ## 6.4 Delete Host Account
