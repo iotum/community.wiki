@@ -152,6 +152,7 @@ Request body (application/json):
               "auth_token": "dd6d5d51-9ea5-4c4c-82c8-677267aece98",
                "subdomain": "joe",
                     "name": "The Joe Company",
+             "customer_id": "Acme"
 
 }
 
@@ -169,6 +170,7 @@ Response body (application/json):
 * **subdomain**: Every company has a subdomain that is used in their meeting urls, i.e iotum.callbridge.com.  The subdomain must be unique within the scope of each reseller domain.
 * **name**:  The name of the company as it should be displayed for billing purposes
 * **partner_id**: _(Optional)_ An ID for internal reporting that is not visible in the UI
+* **customer_id:** Optional. Any arbitrary string for your own purposes
 
 **Response:**
 
@@ -198,7 +200,8 @@ Response body (application/json):
                "subdomain": "joe",
                     "name": "The Joe Company",
               "host_count": 3,
-                   "hosts": [6, 7, 8]
+                   "hosts": [6, 7, 8],
+             "customer_id": "Acme"
 }
 ```
 
@@ -218,13 +221,14 @@ Response body (application/json):
 * **host_count**: Current number of hosts
 * **hosts**: Array of host_id (q.v. in the Hosts section below), hosts in this company
 * **partner_id**: An ID for internal reporting that is set via API during account creation
+* **customer_id:** Optional. Any arbitrary string for your own purposes
 
 
 ## 4.3 Modify a Company
 
 ResellerAdmin Only
 
-Change company subdomain and/or name
+Change company subdomain, name, partner_id and/or customer_id
 
 
 ```
@@ -235,7 +239,8 @@ Request body (application/json):
               "auth_token": "dd6d5d51-9ea5-4c4c-82c8-677267aece98",
               "company_id": 5,
                "subdomain": "jane",
-                    "name": "The Jane Company"
+                    "name": "The Jane Company",
+             "customer_id": "Acme"
 }
 
 Response body (application/json):
@@ -243,7 +248,8 @@ Response body (application/json):
                "subdomain": "jane",
                     "name": "The Jane Company",
               "host_count": 3,
-                   "hosts": [6, 7, 8]
+                   "hosts": [6, 7, 8],
+             "customer_id": "Acme"
 }
 ```
 
@@ -254,10 +260,9 @@ Response body (application/json):
 
 * **company_id**: The id of the company you wish to modify.
 * **subdomain**: Every company has a subdomain that is used in their meeting urls, i.e iotum.callbridge.com.  The subdomain must be unique within the scope of each reseller domain.
-
-    _and/or_
-
 * **name**: The name of the company as it should be displayed for billing purposes
+* **partner_id**: An ID for internal reporting that is set via API during account creation
+* **customer_id:** Optional. Any arbitrary string for your own purposes
 
 _           _
 
@@ -270,6 +275,7 @@ _           _
 * **host_count**: Current number of hosts
 * **hosts**: Array of host_id (q.v. in the Hosts section below), hosts in this company
 * **partner_id**: An ID for internal reporting that is set via API during account creation
+* **customer_id:** Optional. Any arbitrary string for your own purposes
 
 
 ## 4.4 Get All Companies
@@ -732,8 +738,7 @@ Request body (application/json):
                  "no_login": false,
                    "locale": "en-US",
              "country_code": "US",
-                 "time_zone: "US/Eastern",
-              "customer_id": "Acme"
+                 "time_zone: "US/Eastern"
 }
 
 Response body (application/json):
@@ -778,8 +783,7 @@ Response body (application/json):
               "time_format": { "time_24hr": false, "hm_separator": ":", "md_format": "M D", "md_y_comma": true },
                    "locale": "en-US",
              "country_code": "US",
-                 "time_zone: "US/Eastern",
-              "customer_id": "Acme"
+                 "time_zone: "US/Eastern"
 }
 ```
 
@@ -822,7 +826,6 @@ Response body (application/json):
 * **locale:** Optional. BCP-47 language preference, changes the user's voice prompts when dialing in and the browser/app UI language. Defaults to English if preferred language is not supported.
 * **country_code:** Optional. Host's country code in [two-letter ISO 3166 format](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2).
 * **time_zone:** Optional. Host's time zone in [tz database (_Region/City_ or _Region/ZoneName_) format](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
-* **customer_id:** Optional. Any arbitrary string for your own purposes
 
 **Response:**
 
@@ -853,7 +856,6 @@ Response body (application/json):
 * **locale:** User's stored BCY-47 language preference
 * **country_code:** Host's country code in [two-letter ISO 3166 format](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2).
 * **time_zone:** Host's time zone in [tz database (_Region/City_ or _Region/ZoneName_) format](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
-* **customer_id:** Any arbitrary string for your own purposes
 
 
 ## 6.2 Get Host Account Details
@@ -916,8 +918,7 @@ Response body (application/json):
               "time_format": { "time_24hr": false, "hm_separator": ":", "md_format": "M D", "md_y_comma": true },
                    "locale": "en-US",
              "country_code": "US",
-                 "time_zone: "US/Eastern",
-              "customer_id": "Acme"
+                 "time_zone: "US/Eastern"
 }
 ```
 
@@ -958,7 +959,6 @@ Response body (application/json):
 * **locale:** User's stored BCY-47 language preference
 * **country_code:** Host's country code in [two-letter ISO 3166 format](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2).
 * **time_zone:** Host's time zone in [tz database (_Region/City_ or _Region/ZoneName_) format](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
-* **customer_id:**. Any arbitrary string for your own purposes
 
 
 ## 6.3 Edit Host Account
@@ -996,8 +996,7 @@ Request body (application/json):
               "time_format": { "time_24hr": false, "hm_separator": ":", "md_format": "M D", "md_y_comma": true },
                    "locale": "en-US",
              "country_code": "US",
-                 "time_zone: "US/Eastern",
-              "customer_id": "Acme"
+                 "time_zone: "US/Eastern"
 }
 
 Response body (application/json):
@@ -1042,8 +1041,7 @@ Response body (application/json):
               "time_format": { "time_24hr": false, "hm_separator": ":", "md_format": "M D", "md_y_comma": true },
                    "locale": "en-US",
              "country_code": "US",
-                 "time_zone: "US/Eastern",
-              "customer_id": "Acme"
+                 "time_zone: "US/Eastern"
 }
 ```
 
@@ -1084,7 +1082,6 @@ Response body (application/json):
 * **locale:** Optional. BCP-47 language preference, changes the user's voice prompts when dialing in and the browser/app UI language. Defaults to English if preferred language is not supported.
 * **country_code:** Optional. Host's country code in [two-letter ISO 3166 format](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2).
 * **time_zone:** Optional. Host's time zone in [tz database (_Region/City_ or _Region/ZoneName_) format](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
-* **customer_id:** Optional. Any arbitrary string for your own purposes
 
 **Response:**
 
@@ -1114,7 +1111,6 @@ Response body (application/json):
 * **locale:** User's stored BCY-47 language preference
 * **country_code:** Host's country code in [two-letter ISO 3166 format](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2).
 * **time_zone:** Host's time zone in [tz database (_Region/City_ or _Region/ZoneName_) format](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
-* **customer_id:**. Any arbitrary string for your own purposes
 
 
 ## 6.4 Delete Host Account
