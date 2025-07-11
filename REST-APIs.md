@@ -732,7 +732,8 @@ Request body (application/json):
                  "no_login": false,
                    "locale": "en-US",
              "country_code": "US",
-                 "time_zone: "US/Eastern"
+                 "time_zone: "US/Eastern",
+              "customer_id": "Acme"
 }
 
 Response body (application/json):
@@ -777,7 +778,8 @@ Response body (application/json):
               "time_format": { "time_24hr": false, "hm_separator": ":", "md_format": "M D", "md_y_comma": true },
                    "locale": "en-US",
              "country_code": "US",
-                 "time_zone: "US/Eastern"
+                 "time_zone: "US/Eastern",
+              "customer_id": "Acme"
 }
 ```
 
@@ -820,6 +822,7 @@ Response body (application/json):
 * **locale:** Optional. BCP-47 language preference, changes the user's voice prompts when dialing in and the browser/app UI language. Defaults to English if preferred language is not supported.
 * **country_code:** Optional. Host's country code in [two-letter ISO 3166 format](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2).
 * **time_zone:** Optional. Host's time zone in [tz database (_Region/City_ or _Region/ZoneName_) format](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
+* **customer_id:** Optional. Any arbitrary string for your own purposes
 
 **Response:**
 
@@ -850,6 +853,7 @@ Response body (application/json):
 * **locale:** User's stored BCY-47 language preference
 * **country_code:** Host's country code in [two-letter ISO 3166 format](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2).
 * **time_zone:** Host's time zone in [tz database (_Region/City_ or _Region/ZoneName_) format](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
+* **customer_id:** Any arbitrary string for your own purposes
 
 
 ## 6.2 Get Host Account Details
@@ -912,7 +916,8 @@ Response body (application/json):
               "time_format": { "time_24hr": false, "hm_separator": ":", "md_format": "M D", "md_y_comma": true },
                    "locale": "en-US",
              "country_code": "US",
-                 "time_zone: "US/Eastern"
+                 "time_zone: "US/Eastern",
+              "customer_id": "Acme"
 }
 ```
 
@@ -953,6 +958,7 @@ Response body (application/json):
 * **locale:** User's stored BCY-47 language preference
 * **country_code:** Host's country code in [two-letter ISO 3166 format](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2).
 * **time_zone:** Host's time zone in [tz database (_Region/City_ or _Region/ZoneName_) format](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
+* **customer_id:**. Any arbitrary string for your own purposes
 
 
 ## 6.3 Edit Host Account
@@ -990,7 +996,8 @@ Request body (application/json):
               "time_format": { "time_24hr": false, "hm_separator": ":", "md_format": "M D", "md_y_comma": true },
                    "locale": "en-US",
              "country_code": "US",
-                 "time_zone: "US/Eastern"
+                 "time_zone: "US/Eastern",
+              "customer_id": "Acme"
 }
 
 Response body (application/json):
@@ -1035,7 +1042,8 @@ Response body (application/json):
               "time_format": { "time_24hr": false, "hm_separator": ":", "md_format": "M D", "md_y_comma": true },
                    "locale": "en-US",
              "country_code": "US",
-                 "time_zone: "US/Eastern"
+                 "time_zone: "US/Eastern",
+              "customer_id": "Acme"
 }
 ```
 
@@ -1076,6 +1084,7 @@ Response body (application/json):
 * **locale:** Optional. BCP-47 language preference, changes the user's voice prompts when dialing in and the browser/app UI language. Defaults to English if preferred language is not supported.
 * **country_code:** Optional. Host's country code in [two-letter ISO 3166 format](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2).
 * **time_zone:** Optional. Host's time zone in [tz database (_Region/City_ or _Region/ZoneName_) format](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
+* **customer_id:** Optional. Any arbitrary string for your own purposes
 
 **Response:**
 
@@ -1105,6 +1114,7 @@ Response body (application/json):
 * **locale:** User's stored BCY-47 language preference
 * **country_code:** Host's country code in [two-letter ISO 3166 format](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2).
 * **time_zone:** Host's time zone in [tz database (_Region/City_ or _Region/ZoneName_) format](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
+* **customer_id:**. Any arbitrary string for your own purposes
 
 
 ## 6.4 Delete Host Account
