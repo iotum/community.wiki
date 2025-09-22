@@ -198,6 +198,7 @@ Request body:
     * **conference_id**: unique identifier for the conference (can be used with conference methods above)
     * **participant_id**: unique identifier for the participant
     * **participant_role:** role of the participant, one of organizer, moderator, or participant
+    * **meeting_url:** meeting URL of the conference/meeting entered
 
 
 ## 11.16 Leave Conference
