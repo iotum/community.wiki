@@ -20,7 +20,7 @@ The API endpoint paths start with `/enterprise_api/v2/...`
 
 ## Import [VCON (virtualized conversations)](https://datatracker.ietf.org/group/vcon/about/)
 
-Allows importing a conversation following the VCON (2024 draft). Currently only audio recording is supported.
+Allows importing a conversation following the VCON (version 0.0.2). Currently only audio recording is supported.
 
 The conversation will be converted to a "meeting" and the recording imported and transcribed.
 
