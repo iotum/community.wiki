@@ -139,7 +139,7 @@ A company stores basic details about the customer, can have customizations avail
 
 ## 4.1 Create a Company
 
-/enterprise_api/company/create
+`/enterprise_api/company/create`
 
 ResellerAdmin Only
 
@@ -165,12 +165,17 @@ Response body (application/json):
 
 **Request:**
 
-
-
-* **subdomain**: Every company has a subdomain that is used in their meeting urls, i.e iotum.callbridge.com.  The subdomain must be unique within the scope of each reseller domain.
-* **name**:  The name of the company as it should be displayed for billing purposes
-* **partner_id**: _(Optional)_ An ID for internal reporting that is not visible in the UI
-* **customer_id:** Optional. Any arbitrary string for your own purposes
+Field|Type|Description|Note
+-|-|-|-
+**subdomain**|string|Every company has a subdomain that is used in their meeting urls, i.e iotum.callbridge.com.|The subdomain must be unique within the scope of each reseller domain.
+**name**|string|The name of the company as it should be displayed for billing purposes
+**partner_id**| number _(Optional)_| An ID for internal reporting that is not visible in the UI
+**customer_id**| number _(Optional)_| Any arbitrary string for your own purposes
+**openid_provider**| boolean _(Optional)_|Whether to use [OpenID Connect](https://openid.net/developers/how-connect-works/) for authentication|Contact your Rep for integration details.
+**primary_color**| string _(Optional)_||CSS [hex color notation](https://www.w3.org/TR/css-color-4/#hex-color). e.g. `"#00ff00"`
+**accent_color**| string _(Optional)_||CSS [hex color notation](https://www.w3.org/TR/css-color-4/#hex-color). e.g. `"#00ff00"`
+**currency**| string _(Optional)_||Lower case [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217). e.g. `"usd"`
+**product_id**| number _(Optional)_|The product to subscribe to, see [products](#51-fetch-products)|default: the default product defined in the reseller domain.
 
 **Response:**
 
