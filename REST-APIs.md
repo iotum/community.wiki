@@ -332,7 +332,7 @@ Response body (application/json):
 
 ResellerAdmin
 
-Deleting a company via API will remove all subscriptions (plans and add-ons) from the company, delete all hosts, and mark the company as deleted. Reseller admin companies page will show a ‘deleted at’ column .../admin/companies. This column can be filtered by date to show when a company was deleted.
+Deleting a company will remove all subscriptions (plans and add-ons) from the company, delete all hosts, and mark the company as deleted. Reseller admin companies page will show a ‘deleted at’ column .../admin/companies. This column can be filtered by date to show when a company was deleted.
 
 
 ```
@@ -343,7 +343,7 @@ Request body (application/json):
               “auth_token”: “dd6d5d51-9ea5-4c4c-82c8-677267aece98”
                 “company_id”: “12345”
 }
-
+```
 
 # 5.0 Subscriptions
 
