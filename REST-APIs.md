@@ -328,6 +328,26 @@ Response body (application/json):
 * **openid_provider:** If this company is an openid-connect authentication provider, we will send users through your auth instead of our own. ⚠️ **_Do not use any other value but false without contacting us._**
 
 
+
+## 4.5 Delete a Company
+
+ResellerAdmin
+
+Deleting a company via API will remove all subscriptions (plans and add-ons) from the company, delete all hosts, and mark the company as deleted. Reseller admin companies page will show a ‘deleted at’ column .../admin/companies. This column can be filtered by date to show when a company was deleted.
+
+
+```
+POST “/enterprise_api/company/delete”
+
+Request body (application/json):
+{
+              “auth_token”: “dd6d5d51-9ea5-4c4c-82c8-677267aece98”
+                “company_id”: “12345”
+}
+
+
+
+
 # 5.0 Subscriptions
 
 A company can have one or more plans, and zero or more add-ons at a given time.
