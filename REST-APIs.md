@@ -2290,7 +2290,6 @@ Request body (application/json): {
   "duration": 60,
   "auto_record": "none",
   "auto_transcribe": false,
-  "one_time_access_code": false,
   "mute_mode": "conversation",
   "Participants": [
     2,
@@ -2343,7 +2342,7 @@ Response body (application/json): {
 * **auto_record**: Optional. Indicates whether the conference should be recorded automatically and the format, allowable values are: none, audio, video. If omitted will default to none.
 * **auto_stream**: Optional. Indicates whether the conference should be streamed automatically and the format, allowable values are: none, audio, video. If omitted will default to none. Both record and stream must be the same value if recording and streaming together.
 * **auto_transcribe**: Optional. Whether the recording should automatically be transcribed. Valid values are true or false. If omitted will default to false.
-* **one_time_access_code**: When the request has one_time_access_code set to true this field contains the conference access code.
+* **one_time_access_code**: Ignored on update. A conference's one-time access code setting cannot be changed after creation. Omitting this parameter or supplying either `true` or `false` leaves the existing setting and access code unchanged. To enable a one-time access code, specify `one_time_access_code: true` when creating the conference (see [8.1 Schedule Conference](#81-schedule-conference)).
 * **security_pin**: Optional. Pin required to access the conference.
 * **mute_mode**: Optional. Sets the initial participant mute settings. Options are:
     * conversation - Default, all unmuted
@@ -2375,6 +2374,8 @@ Request body (application/json): {
 **Response:**
 
 Refer to the Schedule Conference response for field details.
+
+* **one_time_access_code**: If the conference has a one-time access code, this field contains its existing code, regardless of whether `one_time_access_code` was included in the update request. Updating the conference does not generate, replace, or remove that code.
 
 
 ## 8.4 Fetch Conference
@@ -3215,4 +3216,3 @@ Additionally there are errors generated when the schedule parameter is included:
    </td>
   </tr>
 </table>
-
