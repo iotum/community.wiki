@@ -1119,6 +1119,7 @@ Only host_id is required; all other input parameters optional. Omitted host prop
   "auto_stream": "none",
   "host_initiated_recording": true,
   "waiting_room": true,
+  "no_hold_music": true,
   "stream_preview": {
     "duration": 60,
     "interval": 300,
@@ -1244,6 +1245,7 @@ Only host_id is required; all other input parameters optional. Omitted host prop
 - **auto_stream**: Optional. Sets the host's automatic streaming format: none, audio, or video. If omitted, the existing setting remains unchanged. Both record and stream must be the same value if recording and streaming together.
 - **host_initiated_recording:** Optional. Providing this parameter will change the trigger for automatically starting recording or streaming to also include the host joining the call.
 - **waiting_room**: Optional. true or false, when set to true any participants joining the host’s conference will need to be let in by the organizer
+- **no_hold_music**: Optional. When `true`, the host's waiting room hold music is set to silence. Send the JSON boolean `true`; `false`, a string value, or omitting the parameter leaves the host's current hold music unchanged. This parameter cannot select any other hold music; the host can choose a different playlist in their settings.
 - **stream_preview**: Optional. Allows recording a preview clip of provided duration every provided duration when recording or streaming. Also provides a preview image when requested. Preview clips and images are deleted after 24h.
 - **image_url**: optional. Providing this parameter with a valid image URL with open CORS policy will set the host’s profile picture to the image provided. Accepted formats are gif, png, jpg and jpeg.
 - **openid_sub**: Optional. the OpenID subject identifier used for OAuth logins using your system rather than our login infrastructure. **_Do not use this feature without contacting us._**
